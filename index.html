@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yeni Sayfa</title>
-<meta name="claude:search" content="Bağımlılık bırakma, spor ve öğrenme uygulaması. Temiz gün sayacı, günlük söz ve akşam değerlendirmesi, 30 günlük görevler, kriz anında nefes, topraklama, dürtü sörfü ve dikkat oyunu, zamanlayıcılı ev antrenmanları ve 9 haftalık sıfırdan 5K koşu planı, quizli derslerden oluşan bir akademi. Telefona kurulabilen, alt sekme çubuklu modern bir uygulama görünümü. Sober tracker, quit smoking app, habit tracker, couch to 5K benzeri.">
+<meta name="claude:search" content="Kişiye göre bağımlılık bırakma ve spor uygulaması. Kısa bir analizle bağımlılık düzeyini ölçer ve direkt bırakma, azaltarak bırakma ya da önce hekim gibi bir yöntem önerir; azaltma planında günlük sınırı takip eder. Spor hedefine göre haftalık plan kurar, her hareketi animasyonlu çubuk adamla gösterir. Kriz araçları, quizli dersler, telefona kurulabilen sade bir uygulama görünümü. Quit smoking plan, sober tracker, workout planner.">
 <meta name="theme-color" content="#ff5a1f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,122 +19,145 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f1ec,#0f0f10);--surf:light-dark(#ffffff,#1b1b1d);--surf2:light-dark(#ece7e0,#262628);
 --ink:light-dark(#17130f,#f3efe9);--mut:light-dark(#6b635b,#a39b92);--line:light-dark(#e6dfd6,#2c2c2f);
---brand:#ff5a1f;--brand2:light-dark(#ffe3d6,#3b1a0d);--calm:light-dark(#2457ff,#8ea6ff);--calm2:light-dark(#e3e9ff,#1c2340);
---ok:light-dark(#0f9a4c,#4cd38a);--ok2:light-dark(#dcf4e6,#12301f);--warn:light-dark(#d9302a,#ff6b62);
+--brand:#ff5a1f;--brand2:light-dark(#ffe3d6,#3b1a0d);--calm:light-dark(#2457ff,#8ea6ff);--calm2:light-dark(#e3e9ff,#1c2340);--oncalm:light-dark(#fff,#0f1020);
+--ok:light-dark(#0f9a4c,#4cd38a);--ok2:light-dark(#dcf4e6,#12301f);--warn:light-dark(#d9302a,#ff6b62);--warn2:light-dark(#fde3e1,#3a1513);
 --r:22px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:Manrope,Inter,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
-h1{font-size:clamp(30px,8vw,40px);font-weight:800}
-h2{font-size:23px;font-weight:800}
+h1,h2,h3,.num{font-family:Manrope,Inter,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(28px,7.5vw,36px);font-weight:800}
+h2{font-size:22px;font-weight:800}
 h3{font-size:18px;font-weight:700}
 p{margin:0 0 10px}
-.app{max-width:720px;margin:0 auto;padding:calc(var(--st) + 14px) 16px calc(96px + var(--sb))}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
-.top small{color:var(--mut);font-weight:600;display:block}
+.app{max-width:640px;margin:0 auto;padding:calc(var(--st) + 14px) 16px calc(96px + var(--sb))}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+.top small{color:var(--mut);font-weight:600;display:block;margin-bottom:2px}
 .view{display:none}.view.on{display:block;animation:in .25s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 .card{background:var(--surf);border-radius:var(--r);padding:18px;margin-bottom:14px}
-.card.brand{background:var(--brand);color:#fff}
-.card.calm{background:var(--calm2)}
-.card.okc{background:var(--ok2)}
+.card.brand{background:var(--brand);color:#fff}.card.brand .mut{color:#fffd}
+.card.calm{background:var(--calm2)}.card.okc{background:var(--ok2)}.card.warnc{background:var(--warn2)}
 .mut{color:var(--mut);font-size:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sp{justify-content:space-between}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .stat{background:var(--surf);border-radius:18px;padding:14px}
-.stat b{display:block;font:800 22px Manrope,sans-serif;letter-spacing:-.02em}
+.stat b{display:block;font:800 20px Manrope,sans-serif;letter-spacing:-.02em}
 .stat span{font-size:13px;color:var(--mut)}
-button{font:600 16px Inter,sans-serif;min-height:46px;padding:10px 18px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+button{font:600 16px Inter,sans-serif;min-height:48px;padding:10px 18px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
 button.b{background:var(--brand);color:#fff}
-button.c{background:var(--calm);color:light-dark(#fff,#0f1020)}
+button.c{background:var(--calm);color:var(--oncalm)}
 button.gh{background:var(--surf2);color:var(--ink)}
-button.ln{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button.wh{background:#fff;color:#17130f}
 button.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:11px}
 button.w{width:100%}
 button:disabled{opacity:.45}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--calm);outline-offset:2px}
-input,select,textarea{font:16px Inter,sans-serif;padding:11px 13px;border-radius:13px;border:2px solid var(--line);background:var(--surf);color:var(--ink);min-height:46px;width:100%}
-label{font-weight:600;font-size:14px;display:block;margin:12px 0 6px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--calm);outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surf);color:var(--ink);min-height:48px;width:100%}
+label{font-weight:600;font-size:14px;display:block;margin:14px 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{background:var(--surf2);color:var(--ink);min-height:40px;padding:8px 14px;border-radius:999px;font-size:15px}
+.chips button{background:var(--surf2);color:var(--ink);min-height:42px;padding:8px 14px;border-radius:999px;font-size:15px}
 .chips button.on{background:var(--ink);color:var(--bg)}
 .hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}
 .hs>*{scroll-snap-align:start;flex:none}
 .bar{height:10px;border-radius:9px;background:var(--surf2);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--brand);border-radius:9px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:var(--surf2);font-size:13px;font-weight:600}
-.pill.b{background:var(--brand2);color:var(--brand)}
-.pill.ok{background:var(--ok2);color:var(--ok)}
+.pill.b{background:var(--brand2);color:var(--brand)}.pill.ok{background:var(--ok2);color:var(--ok)}.pill.c{background:var(--calm2);color:var(--calm)}.pill.w{background:var(--warn2);color:var(--warn)}
 nav.tab{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surf) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--sb))}
-nav.tab div{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav.tab div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 nav.tab a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:52px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:600;border-radius:14px}
 nav.tab a svg{width:24px;height:24px}
-nav.tab a.on{color:var(--ink)}
-nav.tab a.on svg{color:var(--brand)}
-nav.tab a.sos svg{color:var(--warn)}
-.ring{position:relative;width:min(78vw,290px);aspect-ratio:1;margin:6px auto 10px}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+nav.tab a.on{color:var(--ink)}nav.tab a.on svg{color:var(--brand)}nav.tab a.sos svg{color:var(--warn)}
+.ring{position:relative;width:min(70vw,260px);aspect-ratio:1;margin:4px auto 8px}
+.ring>svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ring .c b{font:800 clamp(60px,18vw,84px)/0.95 Manrope,sans-serif;letter-spacing:-.04em}
+.ring .c b{font:800 clamp(56px,16vw,76px)/0.95 Manrope,sans-serif;letter-spacing:-.04em}
 .ring .c small{font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}
 .ms{width:150px;background:var(--surf);border-radius:18px;padding:12px}
 .ms.done{background:var(--ok2)}
-.ms b{display:block;font:800 17px Manrope,sans-serif}
+.ms b{display:block;font:800 16px Manrope,sans-serif}
 .ms p{font-size:13px;margin:4px 0 0;color:var(--mut)}
-.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.qa button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:92px;padding:14px;border-radius:20px;text-align:left;background:var(--surf);color:var(--ink);font-size:15px}
-.qa button svg{width:26px;height:26px}
+.todo{display:flex;gap:12px;align-items:center;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);text-align:left;min-height:62px}
+.todo:last-child{border-bottom:0}
+.todo .dot{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--line)}
+.todo.done .dot{background:var(--ok);box-shadow:none;color:#fff}
+.todo.done b{text-decoration:line-through;color:var(--mut)}
+.todo .dot svg{width:16px;height:16px}
+.todo span.t{flex:1}.todo span.t b{display:block;font-weight:600}
+.todo span.t small{color:var(--mut);font-size:14px;display:block;line-height:1.35}
+.chev{color:var(--mut);font-size:22px;line-height:1}
 .list>div{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .list>div:last-child{border:0}
-.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--surf2)}
+.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--surf2);font-weight:700;font-size:14px}
 .ic svg{width:22px;height:22px}
 .seg{display:flex;gap:6px;overflow-x:auto;background:var(--surf);padding:5px;border-radius:16px;margin-bottom:14px;scrollbar-width:none}
 .seg button{flex:none;background:transparent;color:var(--mut);min-height:40px;padding:8px 14px;border-radius:12px;font-size:15px}
 .seg button.on{background:var(--ink);color:var(--bg)}
-.breath{width:min(64vw,240px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a6b,var(--brand));margin:18px auto;display:grid;place-items:center;color:#fff;font:800 24px Manrope,sans-serif;transform:scale(.55)}
+.sosbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--warn);color:#fff;min-height:58px;border-radius:18px;font-size:17px;margin-bottom:14px}
+.sosbtn svg{width:24px;height:24px}
+.breath{width:min(60vw,230px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a6b,var(--brand));margin:18px auto;display:grid;place-items:center;color:#fff;font:800 24px Manrope,sans-serif;transform:scale(.55)}
 .game{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:340px;margin:14px auto}
 .game button{aspect-ratio:1;min-height:0;padding:0;border-radius:16px;background:var(--surf2)}
-.game button.hot{background:var(--brand);transform:scale(1.04)}
-.wave{display:flex;align-items:flex-end;gap:6px;height:120px;margin:14px 0}
+.game button.hot{background:var(--brand)}
+.wave{display:flex;align-items:flex-end;gap:6px;height:110px;margin:14px 0}
 .wave i{flex:1;background:var(--calm);border-radius:8px 8px 3px 3px;min-height:4px}
 .heat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .heat span{aspect-ratio:1;border-radius:8px;background:var(--surf2);font-size:11px;display:grid;place-items:center;color:var(--mut)}
-.heat span.w{background:var(--brand);color:#fff}
-.heat span.t{box-shadow:inset 0 0 0 2px var(--ink)}
+.heat span.w{background:var(--brand);color:#fff}.heat span.t{box-shadow:inset 0 0 0 2px var(--ink)}
 .wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .wk button{min-height:56px;background:var(--surf2);color:var(--ink);font-size:14px;padding:6px}
-.wk button.d{background:var(--ok);color:#fff}
-.wk button.nx{background:var(--brand);color:#fff}
+.wk button.d{background:var(--ok);color:#fff}.wk button.nx{background:var(--brand);color:#fff}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0}
+.week div{border-radius:14px;background:var(--surf2);padding:8px 2px;text-align:center;font-size:12px;font-weight:600;color:var(--mut)}
+.week div b{display:block;font-size:13px;color:var(--ink)}
+.week div.pl{background:var(--brand2);color:var(--brand)}.week div.dn{background:var(--ok);color:#fff}.week div.dn b{color:#fff}
+.week div.td{box-shadow:inset 0 0 0 2px var(--ink)}
 .les{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--surf);margin-bottom:10px;width:100%;text-align:left;color:var(--ink);min-height:64px}
-.les .ic{background:var(--calm2);color:var(--calm)}
-.les.done .ic{background:var(--ok2);color:var(--ok)}
+.les .ic{background:var(--calm2);color:var(--calm)}.les.done .ic{background:var(--ok2);color:var(--ok)}
 .reader p{font-size:17px;line-height:1.65;max-width:62ch}
 .key{background:var(--calm2);border-radius:18px;padding:16px;margin:16px 0;font-weight:600}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);font-weight:500}
-.opt.r{box-shadow:inset 0 0 0 2px var(--ok);background:var(--ok2)}
-.opt.x{box-shadow:inset 0 0 0 2px var(--warn)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);font-weight:500;padding:14px 16px}
+.opt.on{box-shadow:inset 0 0 0 2px var(--ink);background:var(--surf2)}
+.opt.r{box-shadow:inset 0 0 0 2px var(--ok);background:var(--ok2)}.opt.x{box-shadow:inset 0 0 0 2px var(--warn)}
+.opt small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.method{display:block;width:100%;text-align:left;background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);padding:16px;border-radius:18px;margin-bottom:10px;font-weight:400}
+.method.on{box-shadow:inset 0 0 0 3px var(--brand)}
+.method b{font:800 18px Manrope,sans-serif;display:block;margin:6px 0 4px}
 .full{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;padding:calc(var(--st) + 14px) 16px calc(24px + var(--sb));display:none}
 .full.on{display:block}
-.full>div{max-width:720px;margin:0 auto}
+.full>div{max-width:640px;margin:0 auto}
 .player{text-align:center}
-.player .ring{width:min(76vw,300px)}
-.player.run .ring circle.p{stroke:var(--ok)}
-dialog{border:0;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + var(--sb));width:100%;max-width:720px;margin:auto auto 0;background:var(--surf);color:var(--ink);max-height:92vh}
+.pfig{width:min(64vw,250px);aspect-ratio:1;margin:6px auto 0;background:var(--surf);border-radius:30px;padding:8px}
+.time{font:800 64px/1 Manrope,sans-serif;font-variant-numeric:tabular-nums;margin:12px 0 4px}
+svg.fig{width:100%;height:100%;display:block;stroke:var(--ink);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;fill:none}
+svg.fig circle{fill:var(--ink);stroke:none}
+svg.fig .far{stroke:var(--brand);opacity:.65}
+svg.fig .gr{stroke:var(--line);stroke-width:3}
+svg.fig .pr{stroke:var(--mut);stroke-width:5;opacity:.6}
+.mvc{display:flex;gap:12px;align-items:center}
+.mvc .f{width:96px;height:96px;flex:none;background:var(--surf2);border-radius:18px;padding:4px}
+dialog{border:0;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + var(--sb));width:100%;max-width:640px;margin:auto auto 0;background:var(--surf);color:var(--ink);max-height:92vh}
 dialog::backdrop{background:#000a}
 .toast{position:fixed;left:50%;bottom:calc(84px + var(--sb));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s;z-index:60;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 .badge{background:var(--surf);border-radius:18px;padding:14px;opacity:.55}
 .badge.on{opacity:1;background:var(--brand2)}
-.badge b{display:block;font:800 16px Manrope,sans-serif}
-.badge span{font-size:13px;color:var(--mut)}
-.hero{position:relative;overflow:hidden}
-.hero svg.sun{position:absolute;right:-30px;top:-30px;width:170px;opacity:.9;pointer-events:none}
+.badge b{display:block;font:800 16px Manrope,sans-serif}.badge span{font-size:13px;color:var(--mut)}
+details.card>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:'+';font:700 22px Inter;color:var(--mut)}
+details.card[open]>summary::after{content:'–'}
+details.card[open]>summary{margin-bottom:10px}
+.tally{display:flex;gap:10px;justify-content:center;margin-top:6px}
+.tally button{min-width:72px}
+.lvl{height:12px;border-radius:9px;background:linear-gradient(90deg,var(--ok),#f5b400,var(--warn));position:relative;margin:12px 0 6px}
+.lvl i{position:absolute;top:-5px;width:22px;height:22px;border-radius:50%;background:var(--surf);box-shadow:0 0 0 4px var(--ink);transform:translateX(-50%)}
+ol.steps{padding-left:22px;margin:8px 0}ol.steps li{margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(min-width:620px){.qa button{min-height:100px}}
 </style>
 </head>
 <body>
@@ -144,8 +167,7 @@ dialog::backdrop{background:#000a}
  <symbol id="i-run" viewBox="0 0 24 24"><circle cx="14" cy="4.5" r="2" fill="currentColor"/><path d="M6 20l3-5 3 2 1-5 3 3h3M8 10l3-3 3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7M8 11h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
- <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
- <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
@@ -153,85 +175,60 @@ dialog::backdrop{background:#000a}
 </svg>
 
 <div class="app">
-
-<!-- ANA -->
 <section class="view" id="v-ana">
-  <div class="top"><div><small id="today"></small><h1 id="hello">Merhaba</h1></div><button class="gh sm" data-a="addHabit">Ekle</button></div>
+  <div class="top"><div><small id="today"></small><h1 id="hello">Merhaba</h1></div><span class="pill b" id="lvlPill"></span></div>
   <div id="habitChips" class="hs" style="margin-bottom:12px"></div>
-  <div class="card hero" id="heroCard"></div>
-  <div id="pledgeCard"></div>
-  <div class="qa">
-    <button data-a="go" data-x="kriz"><svg style="color:var(--warn)"><use href="#i-sos"/></svg>İstek geldi</button>
-    <button data-a="go" data-x="spor"><svg style="color:var(--brand)"><use href="#i-run"/></svg>Hareket et</button>
-    <button data-a="nextLesson"><svg style="color:var(--calm)"><use href="#i-book"/></svg>Sıradaki ders</button>
-  </div>
-  <div id="missionCard"></div>
-  <div class="row sp" style="margin:6px 0 10px"><h2>Kilometre taşları</h2><span class="mut" id="msCount"></span></div>
-  <div class="hs" id="msRow" style="margin-bottom:16px"></div>
-  <div class="g3" id="mainStats" style="margin-bottom:14px"></div>
-  <div id="rewardCard"></div>
-  <div class="card" id="reasonsCard"></div>
-  <div class="card" id="eveningCard"></div>
+  <div id="mainCard"></div>
+  <button class="sosbtn" data-a="go" data-x="kriz"><svg><use href="#i-sos"/></svg>İstek geldi, yardım et</button>
+  <div class="card" id="todayCard"></div>
+  <div id="statsRow"></div>
+  <div id="msWrap"></div>
 </section>
 
-<!-- KRİZ -->
 <section class="view" id="v-kriz">
   <div class="top"><div><small>Kriz anı</small><h1>Dalga geçer, sen kal</h1></div></div>
-  <p class="mut" style="font-size:15px">Bir istek çoğu zaman 10–20 dakikada zirve yapıp söner. Görevin bu süreyi geçirmek. Bir araç seç.</p>
+  <p class="mut" style="font-size:15px">Bir istek çoğu zaman 10–20 dakikada zirve yapıp söner. Görevin bu süreyi geçirmek.</p>
   <div class="seg" id="sosSeg"></div>
   <div id="sosBody"></div>
-  <div class="card">
-    <h3>Yardım hatları</h3>
-    <div class="list" style="margin-top:6px">
+  <details class="card"><summary><h3>Yardım hatları</h3></summary>
+    <div class="list">
       <div><div class="ic">171</div><div>ALO 171 · Sigara bırakma danışma hattı</div></div>
       <div><div class="ic">115</div><div>Yeşilay Danışmanlık Merkezi (YEDAM) · alkol, madde, kumar, teknoloji</div></div>
-      <div><div class="ic">112</div><div>Acil durum. Nöbet, halüsinasyon, göğüs ağrısı ya da kendine zarar verme düşüncesinde hemen ara</div></div>
+      <div><div class="ic">112</div><div>Acil. Nöbet, halüsinasyon, göğüs ağrısı ya da kendine zarar verme düşüncesinde hemen ara</div></div>
     </div>
-  </div>
+  </details>
 </section>
 
-<!-- SPOR -->
 <section class="view" id="v-spor">
-  <div class="top"><div><small>Spor</small><h1>Bedenin de iyileşiyor</h1></div></div>
-  <div class="g3" id="sportStats" style="margin-bottom:14px"></div>
+  <div class="top"><div><small>Spor</small><h1 id="spTitle">Hareket planın</h1></div></div>
   <div class="seg" id="sportSeg"></div>
   <div id="sportBody"></div>
 </section>
 
-<!-- AKADEMİ -->
 <section class="view" id="v-akademi">
   <div class="top"><div><small>Akademi</small><h1>Beynini tanı</h1></div></div>
-  <div class="card calm"><div class="row sp"><b id="acTxt"></b><span class="pill" id="acXp"></span></div><div class="bar" style="margin-top:10px"><i id="acBar" style="background:var(--calm)"></i></div><p class="mut" style="margin:10px 0 0">Her ders 2–3 dakika. Sonunda kısa bir sınav var; her doğru cevap +10 puan.</p></div>
+  <div class="card calm"><div class="row sp"><b id="acTxt"></b><span class="pill c" id="acXp"></span></div><div class="bar" style="margin-top:10px"><i id="acBar" style="background:var(--calm)"></i></div></div>
   <div id="units"></div>
 </section>
 
-<!-- BEN -->
 <section class="view" id="v-ben">
   <div class="top"><div><small>Profil</small><h1>İlerlemen</h1></div></div>
-  <div class="card brand"><div class="row sp"><div><span style="font-weight:600;opacity:.9">Seviye</span><div class="num" style="font-size:56px;font-weight:800" id="lvl">1</div></div><div style="text-align:right"><b id="xpTxt" style="font-size:20px"></b><br><span id="lvlTxt" style="opacity:.9;font-size:14px"></span></div></div><div class="bar" style="background:#fff4;margin-top:10px"><i id="lvlBar" style="background:#fff"></i></div></div>
+  <div class="card brand"><div class="row sp"><div><span style="font-weight:600;opacity:.9">Seviye</span><div class="num" style="font-size:52px;font-weight:800" id="lvl">1</div></div><div style="text-align:right"><b id="xpTxt" style="font-size:20px"></b><br><span id="lvlTxt" style="opacity:.9;font-size:14px"></span></div></div><div class="bar" style="background:#fff4;margin-top:10px"><i id="lvlBar" style="background:#fff"></i></div></div>
   <div class="g2" id="meStats" style="margin-bottom:14px"></div>
-  <div class="card"><h2>Alışkanlıkların</h2><div class="list" id="habitList"></div><button class="gh w" data-a="addHabit" style="margin-top:8px">Yeni alışkanlık ekle</button></div>
-  <div class="card"><h2>Son 35 gün hareket</h2><p class="mut">Turuncu günler antrenman ya da koşu yaptığın günler.</p><div class="heat" id="heat"></div></div>
-  <div class="card"><h2>İsteklerin ne zaman geliyor</h2><p class="mut">Kriz kayıtlarından ve kaymalardan.</p><div id="trigBars"></div><div id="hourBars" style="margin-top:14px"></div></div>
-  <div class="card"><h2>Ruh hali · 14 gün</h2><div id="moodBars"></div></div>
-  <div class="card"><h2>Günlüğün</h2><div id="journal" class="list"></div></div>
-  <h2 style="margin:20px 0 12px">Rozetler</h2>
-  <div class="g2" id="badges" style="margin-bottom:14px"></div>
-  <div class="card"><h2>Ayarlar ve yedek</h2>
-    <label>Haftalık antrenman hedefi (gün)</label><div class="chips" id="goalCh"></div>
-    <label>Ödül hedefi</label>
-    <div class="g2"><input id="rwName" placeholder="Örn. Yeni koşu ayakkabısı" aria-label="Ödül adı"><input id="rwCost" type="number" min="0" placeholder="Tutar ₺" aria-label="Ödül tutarı"></div>
-    <button class="gh w" data-a="saveReward" style="margin-top:8px">Ödülü kaydet</button>
-    <label>Yedek</label>
-    <p class="mut">Telefon değiştirirken ya da tarayıcı verisini silmeden önce yedeği kopyalayıp bir notta sakla.</p>
+  <div class="card"><h2>Bıraktıkların</h2><div class="list" id="habitList"></div><button class="gh w" data-a="newHabit" style="margin-top:8px">Yeni alışkanlık analiz et</button></div>
+  <div class="card" id="reasonsCard"></div>
+  <div class="card" id="rewardCard"></div>
+  <details class="card"><summary><h2>Grafikler</h2></summary><div id="charts"></div></details>
+  <details class="card"><summary><h2>Günlüğün</h2></summary><div id="journal" class="list"></div></details>
+  <details class="card"><summary><h2>Rozetler <span class="mut" id="bdgCount"></span></h2></summary><div class="g2" id="badges"></div></details>
+  <details class="card"><summary><h2>Yedek ve ayarlar</h2></summary>
+    <p class="mut">Telefon değiştirirken ya da uygulamayı silmeden önce yedeği kopyalayıp bir notta sakla.</p>
     <div class="row"><button class="gh" data-a="copyBackup">Yedeği kopyala</button><button class="gh" data-a="showRestore">Yedeği geri yükle</button></div>
     <div id="restoreBox" style="display:none;margin-top:10px"><textarea id="restoreIn" rows="4" placeholder="Kopyaladığın yedeği buraya yapıştır" aria-label="Yedek metni"></textarea><button class="b w" data-a="restore" style="margin-top:8px">Geri yükle</button></div>
     <p class="mut" id="syncTxt" style="margin-top:14px"></p>
-    <p class="mut" id="installTxt"></p>
-  </div>
-  <p class="mut" style="font-size:13px;margin-top:16px">Bu uygulama destek aracıdır, tedavi yerine geçmez. Alkol, sakinleştirici ya da başka bir maddeye fiziksel bağımlılıkta ani bırakma tehlikeli yoksunluğa yol açabilir; önce bir hekime danış. Sağlık bilgileri genel ve yaklaşıktır; kaynaklar: Dünya Sağlık Örgütü, ABD CDC, İngiltere NHS.</p>
+  </details>
+  <p class="mut" style="font-size:13px;margin-top:16px">Bu uygulama destek aracıdır, tedavi yerine geçmez. Alkol, sakinleştirici ya da başka bir maddeye fiziksel bağımlılıkta ani bırakma tehlikeli olabilir; önce bir hekime danış. Analizler tarama amaçlıdır, tanı koymaz. Kaynaklar: Dünya Sağlık Örgütü, İngiltere NHS, ABD CDC ve smokefree.gov, Cochrane incelemeleri.</p>
 </section>
-
 </div>
 
 <nav class="tab" aria-label="Bölümler"><div>
@@ -242,521 +239,15 @@ dialog::backdrop{background:#000a}
   <a href="#ben" data-v="ben"><svg><use href="#i-me"/></svg>Ben</a>
 </div></nav>
 
+<div class="full" id="wiz"><div id="wizIn"></div></div>
 <div class="full" id="reader"><div id="readerIn"></div></div>
 <div class="full" id="player"><div id="playerIn" class="player"></div></div>
 
-<dialog id="dlg"><form id="hForm" method="dialog">
-  <div class="row sp"><h2 id="dlgT">Alışkanlık ekle</h2><button type="button" class="gh sm" data-a="closeDlg">Kapat</button></div>
-  <label>Neyi bırakıyorsun?</label>
-  <div class="chips" id="typeChips"></div>
-  <label for="fName">Ad</label><input id="fName" required>
-  <label for="fStart">Bıraktığın an</label><input id="fStart" type="datetime-local" required>
-  <div class="g3">
-    <div><label for="fCost">₺ / gün</label><input id="fCost" type="number" min="0" step="1" inputmode="decimal"></div>
-    <div><label for="fMin">Dakika / gün</label><input id="fMin" type="number" min="0" step="5" inputmode="numeric"></div>
-    <div><label for="fUnits" id="fUnitsL">Adet / gün</label><input id="fUnits" type="number" min="0" step="1" inputmode="numeric"></div>
-  </div>
-  <div class="row sp" style="margin-top:18px">
-    <button type="button" class="gh" id="fDel" style="color:var(--warn)">Sil</button>
-    <button type="submit" class="b">Kaydet</button>
-  </div>
-</form></dialog>
-
-<dialog id="slip"><div>
-  <h2>Kayma, son değil</h2>
-  <p style="margin-top:8px">Bir kayma emeğini silmez: en uzun serin ve toplam temiz günlerin saklanır. Sayaç şimdi yeniden başlar. Ne tetikledi? Bunu bilmek bir sonrakini önler.</p>
-  <div class="chips" id="slipTrig" style="margin:12px 0"></div>
-  <textarea id="slipNote" rows="2" placeholder="Bir dahaki sefere o anda ne yapacağım?" aria-label="Plan notu"></textarea>
-  <div class="row sp" style="margin-top:14px"><button class="gh" data-a="closeSlip">Vazgeç</button><button class="b" data-a="confirmSlip">Sayacı yeniden başlat</button></div>
-</div></dialog>
-
+<dialog id="dlg"><div id="dlgIn"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script>
-{
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DAY=864e5,HOUR=36e5;
-const dkey=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const fmt=n=>Math.round(n).toLocaleString('tr-TR');
-const ic=(id,st='')=>`<svg style="${st}"><use href="#i-${id}"/></svg>`;
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
-function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
-let actx=null;
-function beep(f,d=.22){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.18,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}}
-
-/* ================= İÇERİK ================= */
-const TYPES={
- sigara:{n:'Sigara',cost:100,min:60,u:20,un:'sigara'},vape:{n:'Elektronik sigara',cost:60,min:60,u:0,un:'çekim'},
- alkol:{n:'Alkol',cost:150,min:120,u:3,un:'kadeh'},seker:{n:'Şeker ve abur cubur',cost:60,min:0,u:3,un:'atıştırmalık'},
- sosyal:{n:'Sosyal medya',cost:0,min:180,u:0,un:''},kumar:{n:'Kumar ve bahis',cost:200,min:60,u:0,un:''},
- oyun:{n:'Oyun',cost:0,min:150,u:0,un:''},porno:{n:'Pornografi',cost:0,min:45,u:0,un:''},
- kafein:{n:'Enerji içeceği',cost:50,min:0,u:2,un:'kutu'},diger:{n:'Diğer',cost:0,min:0,u:0,un:''}};
-/* [saat, başlık, ne bekleyebilirsin] */
-const NIC=[[20/60,'Nabız ve tansiyon','Nabız ve tansiyon düşmeye başlar.'],[12,'Karbonmonoksit','Kandaki karbonmonoksit normale iner, oksijen artar.'],[24,'İlk gün','İstekler sık gelir. Her biri birkaç dakika sürer; su iç, yürü.'],[48,'Tat ve koku','Sinir uçları toparlanır, tat ve koku keskinleşir.'],[72,'Nikotin çıktı','Nikotin büyük ölçüde atıldı. Yoksunluk ilk 3 gün ile 1. hafta arasında zirve yapar; huzursuzluk normal.'],[24*14,'Dolaşım','2–12 haftada dolaşım ve akciğer fonksiyonu iyileşir. Yürümek kolaylaşır.'],[24*30,'1 ay','Öksürük ve nefes darlığı 1–9 ayda azalır. Yoksunluk belirtileri büyük ölçüde geçer.'],[24*90,'3 ay','Akciğer kapasitesi belirgin şekilde artar; koşuda fark edersin.'],[24*365,'1 yıl','Koroner kalp hastalığı riski sigara içen birine göre yaklaşık yarıya iner.'],[24*365*5,'5 yıl','Ağız, boğaz ve yemek borusu kanseri riski yaklaşık yarıya iner; inme riski düşer.']];
-const ALC=[[24,'İlk gün','Kan şekeri dengelenmeye başlar. Titreme, terleme ya da kaygı ağırsa bir hekime başvur.'],[72,'72 saat','Yoksunluk belirtileri çoğu kişide 24–72 saatte zirve yapar ve sonra azalır.'],[24*7,'1 hafta','Uyku kalitesi düzelmeye başlar; rüyalar canlanabilir.'],[24*14,'2 hafta','Mide şikâyetleri azalır, cilt nem kazanır, kalori alımın düşer.'],[24*30,'1 ay','Karaciğer yağlanması gerilemeye başlayabilir, tansiyon iyileşir.'],[24*90,'3 ay','Enerji, odak ve ruh hali belirgin şekilde dengelenir.'],[24*365,'1 yıl','Karaciğer ve birçok kanser türü için risk düşmeye devam eder.']];
-const SUG=[[24,'İlk gün','İstek özellikle öğün aralarında gelir. Protein ve lifli bir öğün iyi gelir.'],[72,'3 gün','İstekler ve baş ağrısı bu civarda zirve yapıp azalabilir.'],[24*7,'1 hafta','Enerji dalgalanmaları azalır.'],[24*14,'2 hafta','Damak tadı değişir: meyve daha tatlı gelmeye başlar.'],[24*30,'1 ay','Tatlı isteği belirgin şekilde azalır; kilo ve bel çevresi değişebilir.'],[24*66,'66 gün','Yeni beslenme düzenin alışkanlığa dönüşüyor.'],[24*90,'3 ay','Tatlı artık istek değil, seçim.']];
-const GEN=[[24,'İlk gün','En zor kısım. Gün içinde birkaç kez güçlü istek gelebilir.'],[72,'3 gün','Fiziksel ve zihinsel istekler zayıflamaya başlar.'],[24*7,'1 hafta','Boşalan zaman göze batar. Yeni bir rutin koy: yürüyüş, antrenman, kitap.'],[24*14,'2 hafta','Tetikleyicilerini tanımaya başladın; plan yapmak kolaylaşıyor.'],[24*30,'30 gün','Beynin ödül sistemi yeniden ayarlanıyor; sıradan şeyler yeniden keyif veriyor.'],[24*66,'66 gün','Bir alışkanlığın otomatikleşmesi ortalama 66 gün sürer (18–254 gün arası).'],[24*90,'90 gün','Büyük eşik. Artık bunu yapan biri değilsin.'],[24*180,'6 ay','Yeni kimliğin oturdu. Riskli anlar için planların hazır.'],[24*365,'1 yıl','Bir tam yıl. Kendini kutla.']];
-const msFor=t=>t==='sigara'||t==='vape'?NIC:t==='alkol'?ALC:t==='seker'?SUG:GEN;
-const msLabel=h=>h<1?Math.round(h*60)+' dk':h<24?Math.round(h)+' sa':h<24*30?Math.round(h/24)+' gün':h<24*365?Math.round(h/720)+' ay':Math.round(h/8760)+' yıl';
-
-const MISSIONS=[
- 'Neden bıraktığını 3 madde olarak yaz. Bugün sekmesindeki "Neden" kartına ekle.',
- 'Evden ve çantandan tüm malzemeyi (sigara, çakmak, şişe, bahis uygulaması) çıkar.',
- 'Bir "eğer–ise" planı yaz: "Eğer kahve içerken istek gelirse, 10 derin nefes alıp su içeceğim."',
- 'İlk antrenmanını yap: Spor sekmesinden "Krizi söndür" (5 dk).',
- 'Güvendiğin bir kişiye bıraktığını söyle. Destek, başarıyı belirgin şekilde artırır.',
- 'Kriz sekmesinde kutu nefesini bir kez dene, istek yokken bile. Hazırlıklı ol.',
- 'Akademide "Bağımlılık beyinde nasıl çalışır" dersini bitir.',
- 'Bugün 20 dakika yürü. Telefonsuz.',
- 'En riskli saatini bul (Ben sekmesindeki saat grafiği). O saate bir aktivite koy.',
- 'Bugün biriktirdiğin parayı gör ve bir ödül hedefi belirle.',
- 'Yatmadan bir saat önce ekranı kapat. Uyku, isteği azaltır.',
- 'Bir isteği dürtü sörfüyle izle ve puanını kaydet.',
- 'Bol su iç: en az 8 bardak. Susuzluk istekle karışabilir.',
- 'Başlangıç tüm vücut antrenmanını yap.',
- 'Bir sosyal ortama hazırlık yap: ne içeceğini, ne söyleyeceğini önceden belirle ("Bıraktım, teşekkürler").',
- 'Akademide HALT dersini bitir ve bugün dördünü de kontrol et.',
- 'Kaydığın ya da zorlandığın bir anı günlüğe yaz: ne oldu, ne öğrendin?',
- '0→5K koşu planının ilk koşusunu yap.',
- 'Bugün birine yardım et ya da birine iyi bir mesaj at. Sosyal bağ, ödül sisteminin doğal yakıtıdır.',
- 'İki hafta oldu sayılır. Seni zorlayan 3 tetikleyiciyi yaz ve her biri için bir plan yap.',
- 'Sağlıklı bir atıştırmalık listesi hazırla ve evde bulundur.',
- 'Esneme ve nefes programını yatmadan önce yap.',
- 'Bıraktığından beri fark ettiğin 3 iyi değişikliği günlüğe yaz.',
- 'Bu hafta antrenman hedefini tuttur.',
- 'Akademide "Kayma ile geri dönüş arasındaki fark" dersini bitir.',
- 'Telefonunda en çok vakit geçirdiğin uygulamanın bildirimlerini kapat.',
- 'Yeni bir hobiyi 15 dakika dene: çizim, enstrüman, yemek, bulmaca.',
- 'Gelecekteki kendine bir mektup yaz: 1 yıl sonra nasıl biri olacaksın?',
- 'Kardiyo kıvılcım programını yap ve sonrasında ruh halini puanla.',
- '30 gün! Kendini ödüllendir ve bir sonraki 30 gün için hedef koy.'];
-
-const TRIG=['Stres','Can sıkıntısı','Yalnızlık','Yorgunluk','Açlık','Öfke','Sosyal ortam','Kutlama','Yemek sonrası','Kahve/çay','Alkol','Belirli bir saat','Telefon'];
-const PLACES=['Ev','İş/okul','Dışarıda','Arabada','Arkadaşlarla','Yatakta'];
-const HELPED=['Nefes','Topraklama','Dürtü sörfü','Oyun','Antrenman','Yürüyüş','Su içmek','Birini aramak','Sebeplerimi okumak','Ortamı değiştirmek'];
-
-const MOVES={
- jj:['Jumping jack','Ayaklar bitişik, kollar yanda. Zıplayarak ayakları omuz genişliğinin dışına aç, kolları başın üstünde birleştir.','Kolay: zıplamadan, yana adım atarak yap.'],
- squat:['Squat','Ayaklar omuz genişliğinde. Kalçayı geriye iterek sandalyeye oturur gibi in, göğüs dik, dizler ayak uçlarıyla aynı yönde. Topuklardan iterek kalk.','Kolay: arkana bir sandalye koy, dokunup kalk.'],
- pushk:['Dizüstü şınav','Dizler yerde, eller omuzdan biraz geniş. Gövde düz, göğsü yere yaklaştır, dirsekler gövdeye 45 derece.','Kolay: elleri bir masaya ya da duvara koy.'],
- push:['Şınav','Plank pozisyonu, eller omuz altında. Gövdeyi tek parça indir, karın sıkı, kalça düşmesin.','Kolay: dizüstü şınav.'],
- bridge:['Kalça köprüsü','Sırt üstü, dizler bükük. Topuklardan iterek kalçayı kaldır, üstte kalçayı sık, yavaş in.','Zor: tek bacakla.'],
- plank:['Plank','Dirsekler omuz altında, vücut başından topuğuna düz. Karnı ve kalçayı sık, nefesi tutma.','Kolay: dizler yerde.'],
- lunge:['Geri lunge','Bir ayakla geriye adım at, iki diz de yaklaşık 90 dereceye insin. Öndeki topuktan iterek dön, bacak değiştir.','Kolay: bir duvara tutun.'],
- superman:['Süperman','Yüzüstü, kollar ileride. Kol ve bacakları aynı anda yerden hafif kaldır, 2 sn tut, indir. Boynu uzat.','Kolay: sırayla sağ kol–sol bacak.'],
- knees:['Yüksek diz','Yerinde koşar gibi dizleri kalça hizasına çek, kolları aktif kullan.','Kolay: yerinde tempolu yürü.'],
- climber:['Mountain climber','Şınav pozisyonunda dizleri sırayla göğse çek. Kalça yukarı fırlamasın.','Kolay: elleri bir koltuğa koy, yavaş yap.'],
- burpee:['Kolay burpee','Çömel, elleri yere koy, ayakları geri at, geri getir, kalk ve uzan.','Zor: sonunda zıpla ve şınav ekle.'],
- skater:['Patenci','Yana sıçra, diğer ayağı arkadan çaprazla. Diğer yöne tekrarla.','Kolay: zıplamadan yana adım.'],
- deadbug:['Dead bug','Sırt üstü, kollar tavana, dizler 90 derece. Beli yere bastırarak karşı kol ve bacağı uzat, geri getir.','Kolay: sadece bacakları uzat.'],
- sideplank:['Yan plank','Yan yat, dirsek omuz altında, kalçayı kaldır, vücut düz. Yarı sürede taraf değiştir.','Kolay: alttaki diz yerde.'],
- wallsit:['Duvar oturuşu','Sırtını duvara yasla, dizler 90 derece olana dek kay, bekle.','Kolay: daha yüksekte dur.'],
- cat:['Kedi–deve','Dört ayak üstünde nefes alırken beli çukurlaştır, verirken sırtı yuvarla.',''],
- child:['Çocuk pozu','Dizler yerde, kalçayı topuklara götür, kolları öne uzat, yavaş nefes.',''],
- hip:['Kalça açıcı','Bir ayak önde diz çök, kalçayı nazikçe öne ver. Yarı sürede taraf değiştir.',''],
- ham:['Arka bacak esnetme','Oturarak bir bacağı uzat, sırtı düz tutarak öne eğil.',''],
- chest:['Göğüs açıcı','Ellerini arkada birleştir, kürek kemiklerini sık, göğsü aç, yavaş nefes.',''],
- rest:['Dinlen','Yürü, nefesini topla, su iç.',''],
- walk:['Yürü','Tempolu yürü. Konuşabilirsin ama şarkı söyleyemezsin.',''],
- run:['Koş','Hafif tempoda koş. Nefes nefese kalıyorsan yavaşla; hız değil süre önemli.',''],
- warm:['Isınma yürüyüşü','5 dakika tempolu yürü, kolları salla.',''],
- cool:['Soğuma yürüyüşü','5 dakika yavaşça yürü, sonra baldır ve arka bacağı esnet.','']};
-const circuit=(list,work,rest,rounds)=>{const o=[];for(let r=0;r<rounds;r++)list.forEach(m=>{o.push({m,s:work});o.push({m:'rest',s:rest})});o.pop();return o};
-const PROGS=[
- {id:'kriz',n:'Krizi söndür',lv:'Herkes',d:'İstek geldiğinde: 5 dakikada nabzı yükselt, kafayı boşalt.',steps:circuit(['jj','squat','knees','climber','jj'],40,20,1)},
- {id:'temel',n:'Başlangıç tüm vücut',lv:'Başlangıç',d:'Haftada 3 gün. Bacak, göğüs, kalça, merkez.',steps:circuit(['squat','pushk','bridge','plank','lunge','superman'],40,20,3)},
- {id:'core',n:'Merkez ve duruş',lv:'Başlangıç',d:'Bel ağrısına karşı karın ve sırt. Masa başı çalışanlara.',steps:circuit(['deadbug','bridge','sideplank','superman','plank'],35,20,3)},
- {id:'kardiyo',n:'Kardiyo kıvılcım',lv:'Orta',d:'Kondisyon ve ruh hali için kısa, yoğun seans.',steps:circuit(['jj','knees','climber','burpee','skater'],40,20,2)},
- {id:'guc2',n:'Güç seviye 2',lv:'Orta',d:'Başlangıç kolay gelmeye başladıysa: tam şınav, uzun set.',steps:circuit(['squat','push','lunge','plank','wallsit','burpee'],45,15,3)},
- {id:'esneme',n:'Esneme ve nefes',lv:'Herkes',d:'Uyku öncesi ya da yoğun bir günün ardından.',steps:circuit(['cat','child','hip','ham','chest'],45,10,2)}];
-const R=(r,w)=>[{m:'run',s:r},{m:'walk',s:w}];
-const rep=(a,n)=>Array.from({length:n},()=>a).flat();
-const C25=[
- [rep(R(60,90),8)],[rep(R(90,120),6)],[rep([...R(90,90),...R(180,180)],2)],
- [[...R(180,90),...R(300,150),...R(180,90),{m:'run',s:300}]],
- [rep(R(300,180),3),[...R(480,300),{m:'run',s:480}],[{m:'run',s:1200}]],
- [[...R(300,180),...R(480,180),{m:'run',s:300}],[...R(600,180),{m:'run',s:600}],[{m:'run',s:1500}]],
- [[{m:'run',s:1500}]],[[{m:'run',s:1680}]],[[{m:'run',s:1800}]]];
-const c25Run=(w,r)=>{const set=C25[w-1],seg=set[Math.min(r-1,set.length-1)];return [{m:'warm',s:300},...seg.filter(x=>x.s>0),{m:'cool',s:300}]};
-
-const ACAD=[
- {u:'Bağımlılığın bilimi',ls:[
-  {id:'dopamin',t:'Bağımlılık beyinde nasıl çalışır',b:['Beyin, hayatta kalmamıza yarayan şeyleri (yemek, sosyal bağ, başarı) dopaminle işaretler. Dopamin "keyif" maddesinden çok bir "bunu tekrar yap" sinyalidir.','Nikotin, alkol, şeker, bahis ya da sonsuz kaydırma bu sistemi doğal ödüllerden daha hızlı ve güçlü tetikler. Beyin bu kısa yolu öğrenir ve öncelik verir.','Tekrarladıkça beyin uyum sağlar: aynı etki için daha fazlası gerekir (tolerans), yokken huzursuzluk olur (yoksunluk). İstek, irade eksikliği değil; öğrenilmiş bir beklentidir.','İyi haber: beyin plastiktir. Bıraktığında ödül sistemi haftalar–aylar içinde yeniden ayarlanır, sıradan keyifler tekrar keyif vermeye başlar.'],k:'İstek bir karakter kusuru değil, öğrenilmiş bir beklentidir. Öğrenilen şey yeniden öğrenilebilir.',q:[['Dopamin en çok hangisinin sinyalidir?',['Saf mutluluk','"Bunu tekrar yap" öğrenme sinyali','Uyku ihtiyacı'],1],['Tolerans ne demek?',['Aynı etki için daha fazlasına ihtiyaç duymak','Maddeyi hiç istememek','Yoksunluğun bitmesi'],0]]},
-  {id:'dongu',t:'Alışkanlık döngüsü: işaret, rutin, ödül',b:['Her alışkanlık bir işaretle başlar (kahve, stres, bildirim), bir rutinle devam eder (sigara, içki, kaydırma) ve bir ödülle biter (rahatlama, uyarılma, kaçış).','İşareti ve ödül ihtiyacını tamamen yok edemezsin ama rutini değiştirebilirsin. Ödül neyse onu daha sağlıklı veren bir rutin bul: stres için 5 dk hareket, can sıkıntısı için yürüyüş, yalnızlık için bir arkadaşa mesaj.','Pratik: Bir hafta boyunca isteğin geldiği anları kaydet. Kriz sekmesindeki kayıtlar ve Ben sekmesindeki grafikler tam bunun için.'],k:'İşareti fark et, ödül ihtiyacını adlandır, rutini değiştir.',q:[['Hangisi değiştirilmesi en kolay olan parçadır?',['İşaret','Rutin','Ödül ihtiyacı'],1],['Stres anında sigara yerine hangisi aynı ödülü (rahatlama) sağlayabilir?',['Kısa bir yürüyüş ya da nefes egzersizi','Daha çok kahve','Hiçbir şey yapmamak'],0]]},
-  {id:'halt',t:'HALT: Aç, Öfkeli, Yalnız, Yorgun',b:['Kaymaların büyük kısmı dört durumda olur: Hungry (aç), Angry (öfkeli), Lonely (yalnız), Tired (yorgun).','İstek geldiğinde önce kendine sor: Bunlardan biri mi? Çoğu zaman gerçek ihtiyaç bir öğün, bir konuşma ya da uykudur.','Önleme irade harcamaz: düzenli öğün, günlük kısa bir sosyal temas, sabit uyku saati.'],k:'İstek geldiğinde HALT kontrolü yap: aç mıyım, öfkeli miyim, yalnız mıyım, yorgun muyum?',q:[['HALT kontrolünün amacı nedir?',['İsteği bastırmak','Altta yatan gerçek ihtiyacı fark etmek','Kendini cezalandırmak'],1],['HALT\'taki "L" neyi anlatır?',['Yalnızlık','Tembellik','Şans'],0]]},
-  {id:'tetik',t:'Tetikleyiciler: içsel ve dışsal',b:['Dışsal tetikleyiciler yerler, insanlar, saatler ve nesnelerdir: bir bar, bir arkadaş, yemek sonrası, çakmak.','İçsel tetikleyiciler duygular ve bedensel durumlardır: stres, can sıkıntısı, kutlama sevinci, yorgunluk.','Her tetikleyici için üç seçenek var: kaçın (ilk haftalarda bara gitme), değiştir (kahveyi başka yerde iç), başa çık (planın hazır olsun).'],k:'Tetikleyicilerini listele; her biri için kaçın, değiştir ya da başa çık.',q:[['Hangisi içsel tetikleyicidir?',['Can sıkıntısı','Bir bar','Çakmak'],0]]}]},
- {u:'Bırakma araçları',ls:[
-  {id:'dalga',t:'Dürtü sörfü',b:['İstek bir dalga gibidir: yükselir, zirve yapar, söner. Çoğu zaman 10–20 dakika sürer. Savaşmak ya da teslim olmak yerine onu izleyebilirsin.','Nasıl: Bedende nerede hissettiğini fark et (göğüs, mide, eller). Yoğunluğu 1–10 arası puanla. Nefesine dön, her dakika yeniden puanla. Sayının düştüğünü göreceksin.','Her dirençte beyin yeni bir şey öğrenir: istek geldi ve hiçbir şey olmadı. Bu, bağı zayıflatır.'],k:'İsteği yok etmeye çalışma; izle, puanla, geçmesini bekle.',q:[['Bir isteğin tipik süresi yaklaşık ne kadardır?',['Birkaç saat','10–20 dakika','Bütün gün'],1],['Dürtü sörfünde ne yaparsın?',['İsteği bastırmaya çalışırsın','İsteği bedende fark edip puanlayarak izlersin','Hemen başka bir maddeye geçersin'],1]]},
-  {id:'egerise',t:'Eğer–ise planları',b:['Psikolojide "uygulama niyeti" denen yöntem: "Eğer X olursa, Y yapacağım." Araştırmalar bu basit cümlenin hedefe ulaşma oranını belirgin şekilde artırdığını gösteriyor.','Neden işe yarar: Karar anını önceden verirsin. Kriz anında düşünmen gerekmez; beyin otomatik olarak planı çalıştırır.','Örnekler: "Eğer yemekten sonra istek gelirse, hemen dişlerimi fırçalayacağım." "Eğer biri içki teklif ederse, \'Bıraktım, su alayım\' diyeceğim."'],k:'Riskli anlarını önceden tek cümlelik planlara dönüştür. Kriz sekmesinde "Planlarım"a ekle.',q:[['Eğer–ise planının gücü nereden gelir?',['Kararı kriz anından önce vermekten','Daha çok irade kullanmaktan','Planı kimseye söylememekten'],0]]},
-  {id:'cevre',t:'Çevre tasarımı: iradeye güvenme',b:['İrade sınırlı bir kaynaktır ve gün içinde yorulur. Başaranlar iradesi en güçlü olanlar değil, ortamını düzenleyenlerdir.','Zorlaştır: Sigarayı, içkiyi evden çıkar; bahis uygulamalarını sil ve engelle; telefonu yatak odası dışında şarj et.','Kolaylaştır: Spor kıyafetini akşamdan hazırla, ayakkabıyı kapının önüne koy, su şişeni hep yanında taşı.','İki dakika kuralı: Yeni alışkanlığı iki dakikalık bir başlangıca indir. "Antrenman yap" değil, "matı ser".'],k:'Kötü alışkanlığa giden yola sürtünme ekle, iyi alışkanlığın yolundaki sürtünmeyi kaldır.',q:[['Bir alışkanlığı bırakmak için en etkili yöntemlerden biri hangisi?',['Daha çok irade','Ulaşmayı zorlaştırmak, iyi alternatifi kolaylaştırmak','Kimseye söylememek'],1]]},
-  {id:'dusunce',t:'Düşünce tuzakları',b:['Bilişsel davranışçı terapinin temeli: Duygular ve davranışlar düşüncelerimizden etkilenir, düşünceler de her zaman doğru değildir.','Sık tuzaklar: "Bir taneden bir şey olmaz." "Bugün çok zor geçti, hak ettim." "Zaten bozdum, fark etmez." "Onsuz eğlenemem."','Karşı soru sor: Bu düşüncenin kanıtı ne? Bir arkadaşım böyle düşünse ona ne derdim? Bunu yaparsam yarın sabah nasıl hissederim?'],k:'Bir düşünce aklına geldi diye doğru değildir. Onu sorgula.',q:[['"Bir taneden bir şey olmaz" düşüncesine en iyi karşı soru hangisi?',['Bunu yaparsam yarın nasıl hissederim?','Kim görecek?','Ne kadar tutar?'],0]]},
-  {id:'destek',t:'Destek ağı kur',b:['Bırakma sürecinde destek alanların başarı şansı daha yüksektir. Destek bir aile üyesi, arkadaş, bir grup ya da bir uzman olabilir.','Kime ne söyleyeceğini planla: "Bıraktım. Zor anımda seni arayabilir miyim?" Bu kadar basit.','Türkiye\'de ücretsiz destek: Sigara için ALO 171, alkol, madde, kumar ve teknoloji bağımlılığı için Yeşilay Danışmanlık Merkezi (YEDAM) 115. Aile hekimin de yönlendirme yapabilir.'],k:'Yalnız yapmak zorunda değilsin. Bir kişi ve bir hat numarası hazır olsun.',q:[['Türkiye\'de sigara bırakma danışma hattı hangisidir?',['ALO 171','112','155'],0]]}]},
- {u:'Hareketin gücü',ls:[
-  {id:'spor',t:'Spor beyne ne yapar',b:['Egzersiz dopamin, serotonin ve endorfin salınımını artırır; yani beynin aradığı ödülü sağlıklı bir yoldan verir.','Araştırmalar kısa bir orta yoğunluklu egzersizin (10–15 dakika tempolu yürüyüş bile) sigara isteğini ve yoksunluk belirtilerini kısa vadede azaltabildiğini gösteriyor.','Düzenli egzersiz kaygı ve depresif belirtileri hafifletir, uykuyu düzeltir ve BDNF adlı bir proteinle beynin yeni bağlantılar kurmasına yardım eder.','Ve en önemlisi kimliğini değiştirir: "bağımlılığı olan biri" yerine "spor yapan biri".'],k:'İstek geldiğinde hareket et: beynin istediği ödülü sağlıklı yoldan alır.',q:[['İstek geldiğinde kısa bir egzersiz neden işe yarar?',['Sadece yorduğu için','Ödül sistemini sağlıklı yoldan uyarıp isteği azalttığı için','Hiç işe yaramaz'],1]]},
-  {id:'baslangic',t:'Sıfırdan başlamak',b:['Dünya Sağlık Örgütü yetişkinlere haftada 150–300 dakika orta yoğunlukta aerobik aktivite ve haftada en az 2 gün kas güçlendirme öneriyor. Sıfırdan başlıyorsan hedefin bu değil, süreklilik.','Kural: Haftada 3 gün, 15–20 dakika ile başla. Bitirdiğinde "biraz daha yapabilirdim" demelisin. İki haftada bir süreyi ya da seti artır.','Konuşma testi: Orta yoğunlukta konuşabilirsin ama şarkı söyleyemezsin.','Kas ağrısı ilk haftalarda normaldir. Eklem ağrısı, göğüs ağrısı, baş dönmesi normal değildir: dur ve hekime danış.'],k:'Az ama sürekli: haftada 3 gün kısa seanslar, iki haftada bir küçük artış.',q:[['DSÖ yetişkinlere haftada kaç dakika orta yoğunlukta aktivite öneriyor?',['30–60','150–300','600+'],1],['Konuşma testinde orta yoğunluk nasıldır?',['Konuşabilirsin ama şarkı söyleyemezsin','Hiç konuşamazsın','Şarkı bile söyleyebilirsin'],0]]},
-  {id:'kosu',t:'Koşuya başlamak: 0→5K',b:['Bu uygulamadaki koşu planı, İngiltere sağlık servisinin (NHS) Couch to 5K programından uyarlandı: 9 hafta, haftada 3 koşu, yürüyüş ve koşu aralıklarıyla.','İlk hafta 60 saniye koşup 90 saniye yürürsün. 9. haftanın sonunda 30 dakika kesintisiz koşabilirsin.','Bir haftayı zor bulduysan tekrar et; ilerlemek yarış değil. Koşu günleri arasında bir gün dinlen.','Ayakkabı rahat olsun, yavaş koş. Yavaş koşu da koşudur.'],k:'Yavaş koş, haftayı gerekirse tekrarla, aralarda dinlen.',q:[['0→5K planında haftada kaç koşu var?',['1','3','7'],1]]},
-  {id:'toparlanma',t:'Toparlanma, uyku, beslenme',b:['Kas, antrenman sırasında değil dinlenirken güçlenir. Aynı kas grubuna arka arkaya iki gün yüklenme.','Kötü uyku isteği artırır, öz denetimi azaltır. Her gece aynı saatte yat; yatmadan önceki bir saatte ekrandan uzak dur.','Kan şekeri düşünce istek yükselir. Düzenli öğün ve yeterli protein (yumurta, yoğurt, baklagil, et, balık) bu dalgalanmayı azaltır. Bol su iç.','Sigarayı bırakınca iştah artabilir; bu normaldir. Meyve, kuruyemiş, havuç bulundur ve sporu denge yap.'],k:'Uyku ve düzenli öğün, iradeye harcanmayan en güçlü destektir.',q:[['Uykusuzluk isteği nasıl etkiler?',['Etkilemez','Artırır, öz denetimi azaltır','Azaltır'],1]]}]},
- {u:'Bağımlılığa özel',ls:[
-  {id:'nikotin',t:'Sigara ve nikotin',b:['Nikotin beyne birkaç saniyede ulaşır ve kısa süreli bir rahatlama verir; ardından düşen seviye huzursuzluk yaratır. Sigaranın "rahatlattığı" stres, büyük ölçüde nikotin yoksunluğunun kendisidir.','Yoksunluk belirtileri (sinirlilik, odaklanma güçlüğü, iştah artışı, uyku sorunu) genelde ilk haftada zirve yapar ve 2–4 haftada belirgin azalır.','Nikotin replasman tedavisi (bant, sakız, pastil) ve bazı ilaçlar bırakma şansını artırabilir. Hangisinin sana uygun olduğunu hekimine ya da eczacına sor; ALO 171 de yönlendirme yapar.','Elektronik sigara da nikotin bağımlılığını sürdürür. Tamamen bırakmak hedeflenmelidir.'],k:'Sigaranın giderdiği stresin çoğu, nikotinin kendisinin yarattığı yoksunluktur.',q:[['Nikotin yoksunluğu genelde ne zaman zirve yapar?',['İlk hafta','6. ay','Hiç zirve yapmaz'],0]]},
-  {id:'alkol',t:'Alkol: güvenli bırakma',b:['Uzun süre ve yoğun içen biri aniden bıraktığında yoksunluk tehlikeli olabilir: titreme, terleme, halüsinasyon, nöbet ve deliryum gelişebilir.','Her gün içiyorsan, sabah titremeyle uyanıyorsan ya da önceki bırakma denemelerinde ağır belirtiler yaşadıysan, önce bir hekime danış. Tıbbi gözetimle bırakmak güvenlidir.','Sosyal hayat: Alkolsüz bir içecek elinde olsun; "Bıraktım" ya da "Bu akşam içmiyorum" yeterli bir cevaptır, açıklama borcun yok.'],k:'Ağır ve düzenli içiyorsan bırakmadan önce hekimle konuş. Ağır yoksunluk belirtisinde 112.',q:[['Ağır ve düzenli içen biri için en güvenli yol hangisi?',['Aniden tek başına bırakmak','Hekim gözetiminde bırakmak','Sadece hafta sonu içmek'],1]]},
-  {id:'ekran',t:'Sosyal medya, oyun ve ekran',b:['Uygulamalar değişken ödülle tasarlanır: bir sonraki kaydırmada ne geleceğini bilmemek, kumar makinesindeki gibi beyni bağlar.','Pratik adımlar: Bildirimleri kapat, uygulamaları ana ekrandan kaldır, ekranı gri tonlamaya al, ekran süresi sınırları koy, telefonu yatak odasının dışında şarj et.','Tamamen bırakmak gerekmeyebilir; hedefin bilinçli kullanım olabilir. Önce 30 günlük bir ara vermek ilişkini sıfırlamana yardım eder.'],k:'Değişken ödülü kır: bildirim kapalı, uygulama gizli, telefon yatak odası dışında.',q:[['Sosyal medyayı bağımlılık yapıcı kılan tasarım ilkesi hangisi?',['Değişken ödül','Sabit ödül','Reklamsızlık'],0]]},
-  {id:'kumar',t:'Kumar ve bahis',b:['Kumarda beyin kazancı değil, kazanma ihtimalini ödüllendirir. "Az kalsın kazanıyordum" anları beyinde kazanç gibi işlenir.','Kumarbaz yanılgısı: "Çok kaybettim, artık kazanma sırası bende." Her bahis bağımsızdır; geçmiş kayıplar şansını artırmaz. Kaybı kovalamak borcu büyütür.','Adımlar: Bahis sitelerini ve uygulamalarını engelle, kartlarını bir yakınına emanet et ya da harcama limiti koy, borçlar için bir finansal danışmanla konuş. YEDAM 115 kumar için de ücretsiz destek verir.'],k:'Kaybı kovalama. Erişimi kes, parayı koruma altına al, destek iste.',q:[['"Çok kaybettim, artık kazanırım" düşüncesinin adı nedir?',['Kumarbaz yanılgısı','Plasebo','Tolerans'],0]]},
-  {id:'seker',t:'Şeker ve abur cubur',b:['Şeker ve yağ–tuz karışımlı işlenmiş gıdalar ödül sistemini güçlü uyarır; özellikle yorgunluk ve stres anlarında istek artar.','Kan şekerini dengede tutmak isteği azaltır: kahvaltıyı atlama, her öğünde protein ve lif olsun.','Evde bulundurma kuralı: Evde yoksa, gece yarısı istek geldiğinde markete gitmek bir engel olur. Yerine meyve, yoğurt, kuruyemiş koy.'],k:'Düzenli öğün, protein ve lif; evde abur cubur yok.',q:[['Tatlı isteğini azaltmaya en çok ne yardım eder?',['Öğün atlamak','Her öğünde protein ve lif','Gün boyu hiç yememek'],1]]}]},
- {u:'Uzun yol',ls:[
-  {id:'kayma',t:'Kayma ile geri dönüş arasındaki fark',b:['Bir kez kaymak, eski düzene tamamen dönmek değildir. En tehlikeli düşünce "Zaten bozdum, artık fark etmez"dir; buna perhiz ihlali etkisi denir.','Kayınca kendini suçlama, merakla incele: Ne oldu, nerede, kiminle, ne hissediyordun? O an için bir plan yaz.','Kayma sonrası saatler kritik. Hemen sağlıklı bir eylem yap: yürüyüş, duş, birini aramak. Seriyi değil, yönü korumak önemli. Bu uygulama en uzun serini ve toplam temiz günlerini saklar.'],k:'Bir kayma bir veri noktasıdır, bir hüküm değil.',q:[['Bir kaymadan sonra en sağlıklı tepki hangisi?',['Nasılsa bozuldu deyip devam etmek','Tetikleyiciyi incelemek ve yeni bir plan yapmak','Kendini cezalandırmak'],1]]},
-  {id:'kimlik',t:'Kimlik: "bırakmaya çalışıyorum" değil "kullanmıyorum"',b:['"Bırakmaya çalışıyorum" diyen kişi kendini hâlâ o alışkanlığı yapan biri olarak görür. "Ben sigara içmiyorum" diyen kişi yeni bir kimlik seçmiştir.','Her antrenman, her direnç, her temiz gün yeni kimliğine verilmiş bir oydur. Mükemmel olmak gerekmez; oyların çoğunluğu yeterli.','Bu uygulamadaki puanlar bu oyları saymak için var.'],k:'Her küçük eylem, olmak istediğin kişiye verilmiş bir oydur.',q:[['Kimlik temelli alışkanlıkta asıl soru hangisi?',['Ne kadar sürede bırakırım?','Nasıl biri olmak istiyorum?','Kim bana yardım eder?'],1]]},
-  {id:'odul',t:'Yeni ödüller bul',b:['Bırakınca hayatında bir boşluk oluşur: zaman, para ve keyif boşluğu. Bu boşluk dolmazsa eski alışkanlık geri çağırır.','Zaman: Yeni bir hobi, spor ya da kurs. Para: Biriken parayı görünür bir ödüle bağla (Ben sekmesinde ödül hedefi). Keyif: Doğada vakit, müzik, sosyal etkinlik.','Küçük kutlamalar önemli: 1. gün, 1. hafta, 1. ay. Beynin yeni yolu ödüllendirildikçe güçlenir.'],k:'Boşluğu doldur: zaman için hobi, para için ödül, keyif için insanlar ve hareket.',q:[['Bırakma sonrası boşluğu doldurmak neden önemli?',['Boşluk dolmazsa eski alışkanlık geri çağırır','Önemli değil','Sadece para için'],0]]}]}];
-const LESSONS=ACAD.flatMap(u=>u.ls);
-
-const BADGES=[
- ['İlk adım','İlk alışkanlığını ekle',s=>s.habits.length>0],['Söz verdim','İlk günlük söz',s=>Object.keys(s.pledges).length>0],
- ['24 saat','1 gün temiz',s=>maxClean(s)>=DAY],['Üç gün','3 gün temiz',s=>maxClean(s)>=3*DAY],['Bir hafta','7 gün temiz',s=>maxClean(s)>=7*DAY],
- ['İki hafta','14 gün temiz',s=>maxClean(s)>=14*DAY],['Bir ay','30 gün temiz',s=>maxClean(s)>=30*DAY],['Alışkanlık','66 gün temiz',s=>maxClean(s)>=66*DAY],
- ['Doksan','90 gün temiz',s=>maxClean(s)>=90*DAY],['Bir yıl','365 gün temiz',s=>maxClean(s)>=365*DAY],
- ['Ter','İlk antrenman',s=>s.workouts.length>=1],['On seans','10 antrenman',s=>s.workouts.length>=10],['Elli seans','50 antrenman',s=>s.workouts.length>=50],
- ['Haftalık hedef','Bir haftada hedefini tuttur',s=>weekDays(s)>=s.goal],['150 dakika','Bir haftada 150 dk hareket',s=>weekMin(s)>=150],
- ['İlk koşu','0→5K ilk koşu',s=>Object.keys(s.c25).length>=1],['5K','0→5K planını bitir',s=>Object.keys(s.c25).length>=27],
- ['Sörfçü','5 isteğe direnip kaydet',s=>s.cravings.filter(c=>c.res!==false).length>=5],['Usta sörfçü','25 isteğe diren',s=>s.cravings.filter(c=>c.res!==false).length>=25],
- ['Öğrenci','5 ders',s=>Object.keys(s.lessons).length>=5],['Bilge','Tüm dersler',s=>Object.keys(s.lessons).length>=LESSONS.length],
- ['Görev adamı','10 görev',s=>Object.keys(s.missions).length>=10],['Planlı','3 eğer–ise planı',s=>s.plans.length>=3],['Düzen','7 akşam değerlendirmesi',s=>Object.keys(s.checkins).length>=7]];
-
-/* ================= DURUM ================= */
-const blank=()=>({v:2,habits:[],main:null,reasons:[],checkins:{},pledges:{},cravings:[],workouts:[],lessons:{},missions:{},plans:[],reward:null,goal:3,c25:{},updated:0});
-const norm=o=>{const s=Object.assign(blank(),o||{});s.habits.forEach(h=>{h.slips=h.slips||[];h.best=h.best||0;h.bank=h.bank||0;h.units=h.units||0});if(typeof s.lessons!=='object')s.lessons={};return s};
-let S=blank();
-try{const l=JSON.parse(localStorage.getItem('yeniSayfa')||'null');if(l&&l.v)S=norm(l)}catch(e){}
-
-let docRef=null,dbRead=false,saveT=null,saving=false,dirty=false;
-function save(){S.updated=Date.now();try{localStorage.setItem('yeniSayfa',JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,900)}
-async function flush(){
-  if(!docRef||!dbRead||saving||!dirty)return;saving=true;dirty=false;
-  try{await docRef.set(JSON.parse(JSON.stringify(S)));setSync('Bulutla eşitlendi · yalnızca sen görebilirsin')}catch(e){dirty=true;setSync('Buluta kaydedilemedi; bu cihazda saklanıyor')}
-  saving=false;if(dirty)saveT=setTimeout(flush,2000);
-}
-function setSync(t){$('#syncTxt').textContent=t}
-setSync('Verilerin bu cihazda saklanıyor.');
-(async()=>{try{
-  const C=window.claude;if(!C||!C.use)return;
-  const [d,u]=await Promise.all([C.use('db'),C.use('user')]);if(!d||!u)return;
-  docRef=d.doc('data/users/'+(await u.id())+'/state');
-  const snap=await docRef.get();
-  if(snap.exists){const r=snap.data();if(r&&r.v&&(r.updated||0)>(S.updated||0)){S=norm(JSON.parse(JSON.stringify(r)));try{localStorage.setItem('yeniSayfa',JSON.stringify(S))}catch(e){}render()}else dirty=true}
-  else if(snap.metadata&&snap.metadata.fromCache)return;else if(S.updated)dirty=true;
-  dbRead=true;setSync('Bulutla eşitlendi · yalnızca sen görebilirsin');flush();
-}catch(e){}})();
-
-/* ================= HESAPLAR ================= */
-const clean=h=>Math.max(0,Date.now()-h.start);
-const maxClean=s=>Math.max(0,...s.habits.map(h=>Math.max(clean(h),h.best||0)));
-const mainH=()=>S.habits.find(h=>h.id===S.main)||S.habits[0];
-const weekStart=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()};
-const weekDays=s=>new Set(s.workouts.filter(w=>w.t>=weekStart()).map(w=>dkey(w.t))).size;
-const weekMin=s=>s.workouts.filter(w=>w.t>=weekStart()).reduce((a,w)=>a+(w.min||0),0);
-const dur=ms=>({d:Math.floor(ms/DAY),h:Math.floor(ms%DAY/HOUR),m:Math.floor(ms%HOUR/6e4),s:Math.floor(ms%6e4/1e3)});
-function xp(){let x=0;S.habits.forEach(h=>x+=Math.floor((clean(h)+h.bank)/DAY)*10);
-  x+=S.workouts.length*25+Object.values(S.lessons).reduce((a,v)=>a+15+(typeof v==='object'?v.sc*10:0),0)+Object.keys(S.checkins).length*5+Object.keys(S.pledges).length*5+S.cravings.length*10+Object.keys(S.missions).length*15;return x}
-const level=x=>Math.floor(Math.sqrt(x/50))+1,lvlXp=l=>50*(l-1)**2;
-function pledgeStreak(){let n=0,d=new Date();if(!S.pledges[dkey(d)])d=new Date(d.getTime()-DAY);while(S.pledges[dkey(d)]){n++;d=new Date(d.getTime()-DAY)}return n}
-
-/* ================= BUGÜN ================= */
-let dayDraft={};
-function renderHome(){
-  const now=new Date(),hr=now.getHours();
-  $('#today').textContent=now.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
-  $('#hello').textContent=hr<5?'İyi geceler':hr<12?'Günaydın':hr<18?'İyi günler':'İyi akşamlar';
-  const h=mainH();
-  $('#habitChips').innerHTML=S.habits.length>1?S.habits.map(x=>`<button class="${x===h?'':'gh'} sm" data-a="setMain" data-x="${x.id}">${esc(x.name)}</button>`).join(''):'';
-  $('#habitChips').style.display=S.habits.length>1?'flex':'none';
-  if(!h){
-    $('#heroCard').className='card brand hero';
-    $('#heroCard').innerHTML=`<svg class="sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#fff" opacity=".25"/><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/></svg><h2 style="font-size:28px;max-width:16ch">Bugün yeni bir sayfa açıyorsun</h2><p style="margin:10px 0 16px;max-width:42ch;opacity:.95">Bırakmak istediğin alışkanlığı ekle. Sayaç, biriken para, sağlık kilometre taşları ve 30 günlük görev planın hemen başlar.</p><button style="background:#fff;color:#17130f" data-a="addHabit">Başla</button>`;
-  }else{
-    $('#heroCard').className='card hero';
-    $('#heroCard').innerHTML=`<div class="row sp"><span class="pill b">${esc(h.name)} olmadan</span><button class="gh sm" data-a="slip" data-x="${h.id}">Kaydım</button></div><div class="ring" id="ring"></div><p class="mut" style="text-align:center;margin:0" id="ringNext"></p>`;
-    renderRing();
-  }
-  /* söz */
-  const k=dkey(now),pl=S.pledges[k],ps=pledgeStreak();
-  $('#pledgeCard').innerHTML=!h?'':pl?`<div class="card okc row" style="flex-wrap:nowrap"><div class="ic" style="background:var(--ok);color:#fff">${ic('check')}</div><div><b>Bugün için söz verdin</b><div class="mut">${ps} günlük söz serisi · akşam nasıl geçtiğini değerlendir</div></div></div>`:
-   `<div class="card"><h3>Sadece bugün</h3><p class="mut" style="margin:6px 0 12px">Ömür boyu değil, sadece bugün için söz ver. Yarın yeniden verirsin.${ps?' Serin: '+ps+' gün.':''}</p><button class="b w" data-a="pledge">Bugün kullanmayacağıma söz veriyorum</button></div>`;
-  /* görev */
-  if(h){
-    const dn=Math.min(MISSIONS.length-1,Math.floor(clean(h)/DAY)),done=S.missions[k];
-    $('#missionCard').innerHTML=`<div class="card calm"><div class="row sp"><span class="pill" style="background:var(--calm);color:light-dark(#fff,#0f1020)">Görev · gün ${dn+1}</span>${done?`<span class="pill ok">${ic('check','width:14px;height:14px')} Tamam</span>`:''}</div><p style="font-size:17px;font-weight:600;margin:12px 0">${MISSIONS[dn]}</p>${done?'':'<button class="c" data-a="mission">Yaptım · +15 puan</button>'}</div>`;
-  }else $('#missionCard').innerHTML='';
-  /* kilometre taşları */
-  const list=msFor(h?h.type:''),hrs=h?clean(h)/HOUR:0;
-  $('#msCount').textContent=list.filter(m=>m[0]<=hrs).length+' / '+list.length;
-  $('#msRow').innerHTML=list.map(m=>`<div class="ms ${m[0]<=hrs?'done':''}"><span class="mut">${msLabel(m[0])}</span><b>${m[1]}</b><p>${m[2]}</p></div>`).join('');
-  const nIdx=list.findIndex(m=>m[0]>hrs);
-  if(nIdx>2){const el=$('#msRow').children[nIdx-1];if(el)requestAnimationFrame(()=>{$('#msRow').scrollLeft=el.offsetLeft-16})}
-  /* istatistik */
-  if(h){const days=clean(h)/DAY,T=TYPES[h.type]||TYPES.diger;
-    $('#mainStats').innerHTML=`<div class="stat"><b>${fmt(days*h.cost)} ₺</b><span>biriken</span></div><div class="stat"><b>${fmt(days*h.min/60)} sa</b><span>geri kazanılan</span></div><div class="stat"><b>${h.units?fmt(days*h.units):fmt(Math.floor((clean(h)+h.bank)/DAY))}</b><span>${h.units?(T.un||'adet')+' kullanılmadı':'toplam temiz gün'}</span></div>`;
-  }else $('#mainStats').innerHTML='';
-  /* ödül */
-  const money=S.habits.reduce((a,x)=>a+clean(x)/DAY*x.cost,0);
-  $('#rewardCard').innerHTML=S.reward&&S.reward.cost?`<div class="card"><div class="row sp"><div class="row" style="flex-wrap:nowrap"><div class="ic" style="color:var(--brand)">${ic('gift')}</div><div><b>${esc(S.reward.name)}</b><div class="mut">${fmt(Math.min(money,S.reward.cost))} / ${fmt(S.reward.cost)} ₺</div></div></div>${money>=S.reward.cost?'<span class="pill ok">Hak ettin</span>':''}</div><div class="bar" style="margin-top:12px"><i style="width:${Math.min(100,money/S.reward.cost*100)}%"></i></div></div>`:
-   (h&&h.cost?`<div class="card row" style="flex-wrap:nowrap"><div class="ic" style="color:var(--brand)">${ic('gift')}</div><div style="flex:1"><b>Biriken parayla kendini ödüllendir</b><div class="mut">Ben sekmesinden bir ödül hedefi koy.</div></div><button class="gh sm" data-a="go" data-x="ben">Koy</button></div>`:'');
-  /* sebepler */
-  $('#reasonsCard').innerHTML=`<h2>Neden bırakıyorum</h2><p class="mut" style="margin-top:4px">Zor anda bunlar kriz ekranında karşına çıkar.</p><div class="list">${S.reasons.map((r,i)=>`<div><div class="ic" style="color:var(--brand)">${ic('star')}</div><div style="flex:1;font-weight:600">${esc(r)}</div><button class="gh sm" data-a="delReason" data-x="${i}" aria-label="Sil">Sil</button></div>`).join('')}</div><div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="reasonIn" placeholder="Örn. Merdivenleri nefes nefese kalmadan çıkmak" aria-label="Yeni sebep"><button data-a="addReason">Ekle</button></div>`;
-  /* akşam */
-  const ci=S.checkins[k];
-  if(dayDraft.k!==k)dayDraft={k,mood:ci?ci.mood:0,crave:ci?ci.crave:0,kept:ci?ci.kept:null};
-  $('#eveningCard').innerHTML=`<div class="row sp"><h2>Günün değerlendirmesi</h2>${ci?'<span class="pill ok">Kaydedildi</span>':''}</div>
-   <label>Ruh halin</label><div class="chips" data-ch="mood">${['Çok kötü','Kötü','İdare','İyi','Çok iyi'].map((l,i)=>`<button class="${dayDraft.mood===i+1?'on':''}" data-a="dd" data-f="mood" data-x="${i+1}">${l}</button>`).join('')}</div>
-   <label>İstek ne kadar güçlüydü?</label><div class="chips">${['Yok','Hafif','Orta','Güçlü','Çok güçlü'].map((l,i)=>`<button class="${dayDraft.crave===i+1?'on':''}" data-a="dd" data-f="crave" data-x="${i+1}">${l}</button>`).join('')}</div>
-   <label>Sözünü tuttun mu?</label><div class="chips"><button class="${dayDraft.kept===true?'on':''}" data-a="dd" data-f="kept" data-x="1">Evet</button><button class="${dayDraft.kept===false?'on':''}" data-a="dd" data-f="kept" data-x="0">Hayır</button></div>
-   <label for="ciNote">Not: Bugün ne zorladı, ne iyi geldi, neye minnettarsın?</label><textarea id="ciNote" rows="3">${esc(ci?ci.note:'')}</textarea>
-   <button class="w" data-a="saveDay" style="margin-top:10px">Günü kaydet · +5 puan</button>`;
-}
-function renderRing(){
-  const h=mainH(),el=$('#ring');if(!h||!el)return;
-  const c=clean(h),hrs=c/HOUR,list=msFor(h.type),nx=list.find(m=>m[0]>hrs),pv=[...list].reverse().find(m=>m[0]<=hrs);
-  const from=pv?pv[0]:0,pct=nx?(hrs-from)/(nx[0]-from):1,Rr=128,C=2*Math.PI*Rr,d=dur(c);
-  el.innerHTML=`<svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="${Rr}" fill="none" stroke="var(--surf2)" stroke-width="16"/><circle cx="140" cy="140" r="${Rr}" fill="none" stroke="var(--brand)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><div class="c"><b>${d.d}</b><span style="font-weight:700;font-size:18px">${d.d===1?'gün':'gün'} temiz</span><small>${String(d.h).padStart(2,'0')}:${String(d.m).padStart(2,'0')}:${String(d.s).padStart(2,'0')}</small></div>`;
-  if(nx){const l=dur((nx[0]-hrs)*HOUR);$('#ringNext').textContent='Sıradaki: '+nx[1]+' · '+(l.d?l.d+' gün ':'')+l.h+' sa '+l.m+' dk';}else $('#ringNext').textContent='Tüm kilometre taşlarını geçtin.';
-}
-
-/* ================= KRİZ ================= */
-const SOS=[['nefes','Nefes'],['topraklama','5-4-3-2-1'],['sorf','Dürtü sörfü'],['oyun','Oyun'],['plan','Planlarım'],['kayit','Kaydet']];
-let sosTab='nefes',breath={mode:'kutu',t:null},surf=null,game=null,cr={};
-function renderSOS(){
-  $('#sosSeg').innerHTML=SOS.map(([k,n])=>`<button class="${k===sosTab?'on':''}" data-a="sos" data-x="${k}">${n}</button>`).join('');
-  const reasons=S.reasons.length?`<div class="card brand"><h3>Unutma, bunun için yapıyorsun</h3><div class="list" style="margin-top:6px">${S.reasons.map(r=>`<div style="border-color:#fff3;font-weight:600;font-size:17px">${esc(r)}</div>`).join('')}</div></div>`:'';
-  const B=$('#sosBody');
-  if(sosTab==='nefes'){
-    const M={kutu:['Kutu nefesi','4 sn al · 4 tut · 4 ver · 4 tut. Sinir sistemini sakinleştirir.'],'478':['4-7-8 nefesi','4 sn burundan al · 7 tut · 8 ağızdan ver. Kaygıyı ve uykusuzluğu hafifletir.'],ic:['Fizyolojik iç çekiş','Burundan iki kısa nefes al, ağızdan uzun ver. Hızlı rahatlama için.']};
-    B.innerHTML=`<div class="card" style="text-align:center"><div class="chips" style="justify-content:center">${Object.keys(M).map(m=>`<button class="${breath.mode===m?'on':''}" data-a="bmode" data-x="${m}">${M[m][0]}</button>`).join('')}</div><p class="mut" style="margin-top:12px">${M[breath.mode][1]}</p><div class="breath" id="breath">${breath.t?'':'Hazır'}</div><p class="mut" id="bCount"></p><button class="b" data-a="breath">${breath.t?'Durdur':'Başlat · 2 dakika'}</button></div>${reasons}`;
-  }else if(sosTab==='topraklama'){
-    const st=[[5,'gördüğün şey','Etrafına bak, 5 şeyin adını içinden söyle.'],[4,'dokunabildiğin şey','Kıyafetin, masa, telefonun… dokunuşu hisset.'],[3,'duyduğun ses','Uzak ve yakın sesleri ayırt et.'],[2,'kokladığın şey','Yoksa sevdiğin iki kokuyu hatırla.'],[1,'tadını aldığın şey','Bir yudum su iç ve tadına odaklan.']];
-    const i=cr.g||0;
-    B.innerHTML=`<div class="card calm" style="text-align:center">${i<5?`<div class="num" style="font-size:96px;font-weight:800;color:var(--calm)">${st[i][0]}</div><h2>${st[i][0]} ${st[i][1]}</h2><p style="margin:10px auto 16px;max-width:34ch">${st[i][2]}</p><button class="c" data-a="ground">Tamam, sıradaki</button>`:`<h2>Buradasın, şimdidesin</h2><p style="margin:10px 0 16px">Dikkatin isteğin dışına taşındı. İstek şimdi kaç puan? Kaydet sekmesinden işaretle.</p><button class="c" data-a="groundReset">Baştan</button>`}<div class="bar" style="margin-top:16px"><i style="width:${i/5*100}%;background:var(--calm)"></i></div></div>${reasons}`;
-  }else if(sosTab==='sorf'){
-    const r=surf?surf.r:[];const left=surf?Math.max(0,600-Math.floor((Date.now()-surf.t0)/1000)):600;
-    B.innerHTML=`<div class="card"><h3>10 dakika dalganın üstünde kal</h3><p class="mut" style="margin-top:6px">İsteği bedeninde nerede hissediyorsun? Her dakika yoğunluğunu 1–10 arası puanla. Dalganın nasıl söndüğünü izle.</p>
-     <div class="num" style="font-size:44px;font-weight:800;text-align:center;margin:10px 0">${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}</div>
-     <div class="wave">${r.length?r.map(v=>`<i style="height:${v*10}%"></i>`).join(''):'<p class="mut" style="margin:auto">Puanların burada dalga olarak görünecek.</p>'}</div>
-     ${surf?`<label>Şu an kaç puan?</label><div class="chips">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-a="surfRate" data-x="${n}" ${surf.next>Date.now()&&r.length?'disabled':''}>${n}</button>`).join('')}</div><p class="mut" style="margin-top:8px">${surf.next>Date.now()&&r.length?'Bir sonraki puan için bekle; nefesine dön.':'Şimdi puanla.'}</p><button class="gh w" data-a="surfEnd" style="margin-top:10px">Bitir ve kaydet</button>`:`<button class="c w" data-a="surfStart">Başlat</button>`}</div>${reasons}`;
-  }else if(sosTab==='oyun'){
-    B.innerHTML=`<div class="card" style="text-align:center"><h3>Yakala</h3><p class="mut" style="margin-top:6px">Yanan kareye dokun. 45 saniye. Odaklanmak isteği bölmenin en hızlı yolu.</p><div class="num" style="font-size:28px;font-weight:800;margin-top:8px" id="gInfo">${game?'':'Rekor: '+(S.gameBest||0)}</div><div class="game" id="gBoard">${Array.from({length:16},(_,i)=>`<button data-a="hit" data-x="${i}" aria-label="Kare ${i+1}"></button>`).join('')}</div><button class="b" data-a="gameStart">${game?'Yeniden başlat':'Başlat'}</button></div>`;
-  }else if(sosTab==='plan'){
-    B.innerHTML=`<div class="card"><h3>Eğer–ise planlarım</h3><p class="mut" style="margin-top:6px">Riskli anlar için kararı önceden ver. Kriz anında düşünmen gerekmez.</p><div class="list">${S.plans.map((p,i)=>`<div><div style="flex:1"><span class="mut">Eğer</span> <b>${esc(p.i)}</b><br><span class="mut">ise</span> <b>${esc(p.t)}</b></div><button class="gh sm" data-a="delPlan" data-x="${i}">Sil</button></div>`).join('')||'<div class="mut">Henüz plan yok. Örnekler aşağıda.</div>'}</div>
-     <label for="pIf">Eğer…</label><input id="pIf" placeholder="yemekten sonra istek gelirse">
-     <label for="pThen">…ise</label><input id="pThen" placeholder="hemen dişlerimi fırçalayıp 10 dk yürüyeceğim">
-     <button class="b w" data-a="addPlan" style="margin-top:10px">Planı ekle</button>
-     <label>Hazır örnekler</label><div class="chips">${[['kahve içerken istek gelirse','bardağı bitirip 10 derin nefes alacağım'],['biri teklif ederse','"Bıraktım, teşekkürler" diyeceğim'],['stres basarsa','Krizi söndür antrenmanını açacağım'],['gece canım sıkılırsa','telefonu bırakıp duş alacağım']].map(([a,b])=>`<button data-a="tplPlan" data-i="${esc(a)}" data-t="${esc(b)}">${esc(a)}</button>`).join('')}</div></div>`;
-  }else{
-    B.innerHTML=`<div class="card"><h3>İsteği kaydet</h3><p class="mut" style="margin-top:6px">Kayıtlar tetikleyicilerini ve riskli saatlerini gösterir. Her kayıt +10 puan.</p>
-     <label>Şiddet</label><div class="chips">${[1,2,3,4,5].map(n=>`<button class="${cr.l===n?'on':''}" data-a="cr" data-f="l" data-x="${n}">${n}</button>`).join('')}</div>
-     <label>Tetikleyici</label><div class="chips">${TRIG.map(n=>`<button class="${cr.tr===n?'on':''}" data-a="cr" data-f="tr" data-x="${n}">${n}</button>`).join('')}</div>
-     <label>Neredeydin</label><div class="chips">${PLACES.map(n=>`<button class="${cr.p===n?'on':''}" data-a="cr" data-f="p" data-x="${n}">${n}</button>`).join('')}</div>
-     <label>Ne yardım etti</label><div class="chips">${HELPED.map(n=>`<button class="${cr.he===n?'on':''}" data-a="cr" data-f="he" data-x="${n}">${n}</button>`).join('')}</div>
-     <div class="row" style="margin-top:16px"><button class="b" data-a="crSave" data-x="1">Direndim, kaydet</button><button class="gh" data-a="crSave" data-x="0">Direnemedim</button></div></div>`;
-  }
-}
-function breathRun(){
-  const P={kutu:[['Al',4,1],['Tut',4,1],['Ver',4,.55],['Tut',4,.55]],'478':[['Al',4,1],['Tut',7,1],['Ver',8,.55]],ic:[['Al',2,.85],['Bir daha al',1,1],['Uzun ver',6,.55]]}[breath.mode];
-  let i=0;const end=Date.now()+120000;
-  const step=()=>{const el=$('#breath');if(!el||Date.now()>end){stopBreath(true);return}const p=P[i%P.length];el.textContent=p[0];el.style.transition='transform '+p[1]+'s ease-in-out';el.style.transform='scale('+p[2]+')';const c=$('#bCount');if(c)c.textContent=Math.ceil((end-Date.now())/1000)+' sn kaldı';i++;breath.t=setTimeout(step,p[1]*1000)};
-  breath.t=1;renderSOS();step();
-}
-function stopBreath(done){clearTimeout(breath.t);breath.t=null;if(sosTab==='nefes')renderSOS();if(done){const el=$('#breath');if(el)el.textContent='Aferin';buzz(200)}}
-function gameTick(){
-  if(!game)return;const left=Math.max(0,45-Math.floor((Date.now()-game.t0)/1000));
-  if(left<=0){const sc=game.sc;game=null;if(sc>(S.gameBest||0)){S.gameBest=sc;save()}renderSOS();const gi=$('#gInfo');if(gi)gi.textContent='Skor: '+sc+' · rekor: '+(S.gameBest||0);return}
-  game.hot=Math.floor(Math.random()*16);$$('#gBoard button').forEach((b,i)=>b.classList.toggle('hot',i===game.hot));
-  const inf=$('#gInfo');if(inf)inf.textContent=game.sc+' puan · '+left+' sn';
-  game.t=setTimeout(gameTick,Math.max(420,900-game.sc*12));
-}
-
-/* ================= SPOR ================= */
-let sportTab='prog';
-const progMin=st=>Math.round(st.reduce((a,s)=>a+s.s,0)/60);
-function renderSport(){
-  $('#sportStats').innerHTML=`<div class="stat"><b>${weekDays(S)}/${S.goal}</b><span>gün bu hafta</span></div><div class="stat"><b>${fmt(weekMin(S))}</b><span>/150 dk bu hafta</span></div><div class="stat"><b>${S.workouts.length}</b><span>toplam seans</span></div>`;
-  $('#sportSeg').innerHTML=[['prog','Programlar'],['c25','0→5K koşu'],['log','Elle kaydet'],['lib','Hareketler']].map(([k,n])=>`<button class="${k===sportTab?'on':''}" data-a="stab" data-x="${k}">${n}</button>`).join('');
-  const B=$('#sportBody');
-  if(sportTab==='prog'){
-    B.innerHTML=PROGS.map(p=>`<div class="card"><div class="row sp"><span class="pill b">${p.lv}</span><span class="mut">${progMin(p.steps)} dk · ${new Set(p.steps.filter(s=>s.m!=='rest').map(s=>s.m)).size} hareket</span></div><h3 style="margin-top:10px">${p.n}</h3><p class="mut" style="margin:6px 0 12px">${p.d}</p><button class="b" data-a="startProg" data-x="${p.id}">${ic('play','width:16px;height:16px;vertical-align:-2px')} Başla</button></div>`).join('')+`<p class="mut">Ağrı değil, zorlanma hissi olmalı. Göğüs ağrısı, baş dönmesi ya da keskin eklem ağrısında dur.</p>`;
-  }else if(sportTab==='c25'){
-    let nx=null;for(let w=1;w<=9&&!nx;w++)for(let r=1;r<=3&&!nx;r++)if(!S.c25[w+'-'+r])nx=[w,r];
-    const done=Object.keys(S.c25).length;
-    B.innerHTML=`<div class="card brand"><h2>Sıfırdan 30 dakika koşuya</h2><p style="margin:8px 0 12px;opacity:.95">9 hafta, haftada 3 koşu. Isınma ve soğuma yürüyüşü dahil. NHS Couch to 5K programından uyarlandı.</p><div class="bar" style="background:#fff4"><i style="background:#fff;width:${done/27*100}%"></i></div><p style="margin:8px 0 12px;font-weight:600">${done} / 27 koşu</p>${nx?`<button style="background:#fff;color:#17130f" data-a="startRun" data-x="${nx[0]}-${nx[1]}">${ic('play','width:16px;height:16px;vertical-align:-2px')} Hafta ${nx[0]} · koşu ${nx[1]} (${progMin(c25Run(nx[0],nx[1]))} dk)</button>`:'<b>Tebrikler, planı bitirdin!</b>'}</div>
-     ${C25.map((set,wi)=>{const w=wi+1,seg=c25Run(w,1).filter(s=>s.m==='run');const desc=w<=4?`${seg.length}× ${seg[0].s<120?seg[0].s+' sn':Math.round(seg[0].s/60)+' dk'} koşu, aralarda yürüyüş`:w<=6?'Koşular uzuyor, 3. koşu kesintisiz':`${Math.round(seg[0].s/60)} dk kesintisiz koşu`;
-      return `<div class="card"><div class="row sp"><h3>Hafta ${w}</h3><span class="mut">${desc}</span></div><div class="wk" style="margin-top:10px">${[1,2,3].map(r=>{const k=w+'-'+r;return `<button class="${S.c25[k]?'d':nx&&nx[0]===w&&nx[1]===r?'nx':''}" data-a="startRun" data-x="${k}">Koşu ${r}<br>${S.c25[k]?'tamam':progMin(c25Run(w,r))+' dk'}</button>`}).join('')}</div></div>`}).join('')}
-     <p class="mut">Bir hafta zor geldiyse tekrar et. Koşu günleri arasında bir gün dinlen.</p>`;
-  }else if(sportTab==='log'){
-    B.innerHTML=`<div class="card"><h3>Antrenmanı elle kaydet</h3><label>Ne yaptın</label><div class="chips" id="logKind">${['Yürüyüş','Koşu','Bisiklet','Yüzme','Spor salonu','Takım sporu','Yoga','Diğer'].map((n,i)=>`<button class="${i===0?'on':''}" data-a="pick" data-x="${n}">${n}</button>`).join('')}</div><label for="logMin">Süre (dk)</label><input id="logMin" type="number" min="1" value="30" inputmode="numeric"><button class="b w" data-a="logManual" style="margin-top:12px">Kaydet · +25 puan</button></div>
-    <div class="card"><h3>Son antrenmanlar</h3><div class="list">${S.workouts.slice(-8).reverse().map(w=>`<div><div class="ic" style="color:var(--brand)">${ic('run')}</div><div style="flex:1"><b>${esc(w.n||w.p)}</b><div class="mut">${new Date(w.t).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})} · ${w.min} dk</div></div></div>`).join('')||'<div class="mut">Henüz kayıt yok.</div>'}</div></div>`;
-  }else{
-    B.innerHTML=Object.entries(MOVES).filter(([k])=>!['rest','walk','run','warm','cool'].includes(k)).map(([k,[n,d,e]])=>`<div class="card"><h3>${n}</h3><p style="margin:6px 0 4px;font-size:15px">${d}</p>${e?`<p class="mut" style="margin:0">${e}</p>`:''}</div>`).join('');
-  }
-}
-/* oynatıcı */
-let PL=null,wake=null;
-async function lockWake(on){try{if(on&&navigator.wakeLock)wake=await navigator.wakeLock.request('screen');else if(wake){wake.release();wake=null}}catch(e){}}
-function openPlayer(name,steps,onDone){PL={name,steps,i:0,run:false,end:0,left:steps[0].s,onDone,t:null};$('#player').classList.add('on');renderPlayer()}
-function plTick(){
-  if(!PL||!PL.run)return;
-  PL.left=Math.max(0,Math.ceil((PL.end-Date.now())/1000));
-  if(PL.left<=3&&PL.left>0&&PL.left!==PL.lb){PL.lb=PL.left;beep(660)}
-  if(PL.left<=0){PL.i++;if(PL.i>=PL.steps.length){finishPlayer(true);return}PL.left=PL.steps[PL.i].s;PL.end=Date.now()+PL.left*1000;beep(PL.steps[PL.i].m==='rest'||PL.steps[PL.i].m==='walk'?520:880,.35);buzz([120,60,120])}
-  renderPlayer();
-}
-function finishPlayer(done){
-  clearInterval(PL.t);lockWake(false);const p=PL;PL=null;
-  if(done){beep(990,.5);buzz([200,100,200]);p.onDone(Math.round(p.steps.reduce((a,s)=>a+s.s,0)/60));
-    $('#playerIn').innerHTML=`<div style="padding-top:12vh"><div class="ic" style="width:88px;height:88px;margin:auto;background:var(--ok);color:#fff;border-radius:28px">${ic('check','width:44px;height:44px')}</div><h1 style="margin-top:20px">Bitti!</h1><p style="margin:12px auto 20px;max-width:34ch;font-size:17px">${esc(p.name)} tamamlandı. Yeni kimliğine bir oy daha verdin. Su iç, nefesini topla.</p><button class="b" data-a="closePlayer">Kapat</button></div>`;
-  }else $('#player').classList.remove('on');
-}
-function renderPlayer(){
-  if(!PL)return;
-  const st=PL.steps[PL.i],mv=MOVES[st.m],pct=PL.left/st.s,Rr=128,C=2*Math.PI*Rr;
-  const total=PL.steps.reduce((a,s)=>a+s.s,0),done=PL.steps.slice(0,PL.i).reduce((a,s)=>a+s.s,0)+(st.s-PL.left);
-  const nx=PL.steps[PL.i+1];const col=st.m==='rest'||st.m==='walk'||st.m==='warm'||st.m==='cool'?'var(--calm)':'var(--brand)';
-  const mm=Math.floor(PL.left/60),ss=PL.left%60;
-  $('#playerIn').innerHTML=`<div class="row sp"><button class="gh sm" data-a="stopPlayer">Bitir</button><b>${esc(PL.name)}</b><span class="mut">${PL.i+1}/${PL.steps.length}</span></div>
-   <div class="bar" style="margin:14px 0"><i style="width:${done/total*100}%"></i></div>
-   <div class="ring"><svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="${Rr}" fill="none" stroke="var(--surf2)" stroke-width="16"/><circle cx="140" cy="140" r="${Rr}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><div class="c"><b style="font-size:${PL.left>=60?'64px':'84px'}">${PL.left>=60?mm+':'+String(ss).padStart(2,'0'):PL.left}</b><small>${PL.left>=60?'dakika':'saniye'}</small></div></div>
-   <h1 style="color:${col}">${mv[0]}</h1><p style="margin:10px auto;max-width:44ch;font-size:16px">${mv[1]}</p>${mv[2]?`<p class="mut">${mv[2]}</p>`:''}
-   <p style="font-weight:600;margin:12px 0">${nx?'Sıradaki: '+MOVES[nx.m][0]+' · '+(nx.s>=60?Math.round(nx.s/60)+' dk':nx.s+' sn'):'Son adım'}</p>
-   <div class="row" style="justify-content:center"><button class="gh" data-a="plPrev" aria-label="Önceki">Geri</button><button class="b" data-a="plPlay" style="min-width:140px">${PL.run?'Duraklat':'Başlat'}</button><button class="gh" data-a="plNext" aria-label="Sonraki">Atla</button></div>`;
-}
-
-/* ================= AKADEMİ ================= */
-let Q=null;
-function renderAcad(){
-  const n=Object.keys(S.lessons).length;
-  $('#acTxt').textContent=n+' / '+LESSONS.length+' ders';$('#acBar').style.width=n/LESSONS.length*100+'%';
-  $('#acXp').textContent=Object.values(S.lessons).reduce((a,v)=>a+(typeof v==='object'?v.sc:0),0)+' doğru cevap';
-  $('#units').innerHTML=ACAD.map(u=>`<div class="row sp" style="margin:18px 0 10px"><h2>${u.u}</h2><span class="mut">${u.ls.filter(l=>S.lessons[l.id]).length}/${u.ls.length}</span></div>${u.ls.map(l=>`<button class="les ${S.lessons[l.id]?'done':''}" data-a="openLesson" data-x="${l.id}"><span class="ic">${ic(S.lessons[l.id]?'check':'book')}</span><span style="flex:1"><b style="display:block">${l.t}</b><span class="mut">${Math.max(2,Math.round(l.b.join(' ').split(' ').length/180))} dk · ${l.q.length} soru</span></span></button>`).join('')}`).join('');
-}
-function openLesson(id){
-  const l=LESSONS.find(x=>x.id===id);Q={l,i:-1,sc:0,ans:null};$('#reader').classList.add('on');$('#reader').scrollTop=0;renderReader();
-}
-function renderReader(){
-  const {l,i}=Q,R=$('#readerIn');
-  if(i<0){R.innerHTML=`<div class="row sp"><button class="gh sm" data-a="closeReader">Kapat</button><span class="mut">${ACAD.find(u=>u.ls.includes(l)).u}</span></div><h1 style="margin:18px 0 14px">${l.t}</h1><div class="reader">${l.b.map(p=>`<p>${p}</p>`).join('')}</div><div class="key">Akılda tut: ${l.k}</div><button class="c w" data-a="qStart">Sınava geç · ${l.q.length} soru</button>`;return}
-  if(i>=l.q.length){R.innerHTML=`<div style="text-align:center;padding-top:10vh"><div class="num" style="font-size:88px;font-weight:800;color:var(--calm)">${Q.sc}/${l.q.length}</div><h2>${Q.sc===l.q.length?'Mükemmel!':'Ders tamamlandı'}</h2><p class="mut" style="margin:10px 0 20px">+${15+Q.sc*10} puan</p><div class="row" style="justify-content:center"><button class="gh" data-a="openLesson" data-x="${l.id}">Tekrar oku</button>${nextLessonId(l.id)?`<button class="c" data-a="openLesson" data-x="${nextLessonId(l.id)}">Sıradaki ders</button>`:''}<button data-a="closeReader">Kapat</button></div></div>`;return}
-  const q=l.q[i];
-  R.innerHTML=`<div class="row sp"><button class="gh sm" data-a="closeReader">Kapat</button><span class="mut">Soru ${i+1}/${l.q.length}</span></div><div class="bar" style="margin:14px 0 24px"><i style="background:var(--calm);width:${i/l.q.length*100}%"></i></div><h2>${q[0]}</h2><div style="margin-top:14px">${q[1].map((o,j)=>`<button class="opt ${Q.ans!==null?(j===q[2]?'r':j===Q.ans?'x':''):''}" data-a="ans" data-x="${j}" ${Q.ans!==null?'disabled':''}>${o}</button>`).join('')}</div>${Q.ans!==null?`<p style="font-weight:600;margin-top:12px;color:${Q.ans===q[2]?'var(--ok)':'var(--warn)'}">${Q.ans===q[2]?'Doğru!':'Doğru cevap yeşil olan.'}</p><button class="c w" data-a="qNext">Devam</button>`:''}`;
-}
-const nextLessonId=id=>{const i=LESSONS.findIndex(l=>l.id===id);return (LESSONS.slice(i+1).find(l=>!S.lessons[l.id])||LESSONS.find(l=>!S.lessons[l.id]&&l.id!==id)||{}).id};
-
-/* ================= BEN ================= */
-function renderMe(){
-  const x=xp(),l=level(x),a=lvlXp(l),b=lvlXp(l+1);
-  $('#lvl').textContent=l;$('#xpTxt').textContent=fmt(x)+' puan';$('#lvlTxt').textContent='Seviye '+(l+1)+' için '+fmt(b-x);$('#lvlBar').style.width=(x-a)/(b-a)*100+'%';
-  const money=S.habits.reduce((s,h)=>s+(clean(h)+h.bank)/DAY*h.cost,0),res=S.cravings.filter(c=>c.res!==false).length;
-  $('#meStats').innerHTML=`<div class="stat"><b>${Math.floor(maxClean(S)/DAY)} gün</b><span>en uzun seri</span></div><div class="stat"><b>${fmt(money)} ₺</b><span>toplam biriken</span></div><div class="stat"><b>${res}</b><span>direnilen istek</span></div><div class="stat"><b>${pledgeStreak()} gün</b><span>söz serisi</span></div>`;
-  $('#habitList').innerHTML=S.habits.map(h=>{const c=clean(h);const avg=h.slips.length?Math.round((c+h.bank)/DAY/(h.slips.length+1)):null;return `<div><div class="ic" style="color:var(--brand)">${ic('flag')}</div><div style="flex:1"><b>${esc(h.name)}</b><div class="mut">${Math.floor(c/DAY)} gün · en uzun ${Math.floor(Math.max(h.best,c)/DAY)} · ${h.slips.length} kayma${avg!==null?' · ort. seri '+avg+' gün':''}</div></div><button class="gh sm" data-a="editHabit" data-x="${h.id}">Düzenle</button></div>`}).join('')||'<div class="mut">Henüz alışkanlık yok.</div>';
-  const days=new Set(S.workouts.map(w=>dkey(w.t))),today=new Date();today.setHours(12,0,0,0);
-  let hm='';for(let i=34;i>=0;i--){const d=new Date(today.getTime()-i*DAY);hm+=`<span class="${days.has(dkey(d))?'w':''} ${i===0?'t':''}">${d.getDate()}</span>`}$('#heat').innerHTML=hm;
-  const tc={};S.cravings.forEach(c=>{if(c.tr)tc[c.tr]=(tc[c.tr]||0)+1});S.habits.forEach(h=>h.slips.forEach(s=>{if(s.tr)tc[s.tr]=(tc[s.tr]||0)+1}));
-  const te=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,6),tm=te[0]?te[0][1]:1;
-  $('#trigBars').innerHTML=te.length?te.map(([k,v])=>`<div style="margin-bottom:10px"><div class="row sp"><span>${esc(k)}</span><b>${v}</b></div><div class="bar"><i style="width:${v/tm*100}%"></i></div></div>`).join(''):'<p class="mut">Kriz sekmesinden istekleri kaydettikçe tetikleyicilerin burada görünür.</p>';
-  const slots=[['Sabah','6–12',6,12],['Öğle','12–17',12,17],['Akşam','17–22',17,22],['Gece','22–6',22,30]],all=[...S.cravings.map(c=>c.t),...S.habits.flatMap(h=>h.slips.map(s=>s.t))];
-  const sc=slots.map(s=>all.filter(t=>{let h=new Date(t).getHours();if(h<6)h+=24;return h>=s[2]&&h<s[3]}).length),sm=Math.max(1,...sc);
-  $('#hourBars').innerHTML=all.length?`<b style="display:block;margin-bottom:8px">Saatlere göre</b>`+slots.map((s,i)=>`<div class="row" style="flex-wrap:nowrap;margin-bottom:6px"><span style="width:92px;font-size:14px">${s[0]} <span class="mut">${s[1]}</span></span><div class="bar" style="flex:1"><i style="width:${sc[i]/sm*100}%;background:var(--calm)"></i></div><b style="width:24px;text-align:right">${sc[i]}</b></div>`).join(''):'';
-  const ML=['','Çok kötü','Kötü','İdare','İyi','Çok iyi'];let mb='';
-  for(let i=13;i>=0;i--){const d=new Date(today.getTime()-i*DAY),c=S.checkins[dkey(d)];mb+=`<div class="row" style="flex-wrap:nowrap;margin-bottom:5px"><span style="width:44px;font-size:13px" class="mut">${d.getDate()}.${d.getMonth()+1}</span><div class="bar" style="flex:1"><i style="width:${c&&c.mood?c.mood*20:0}%;background:${c&&c.mood>=4?'var(--ok)':c&&c.mood<=2?'var(--warn)':'var(--brand)'}"></i></div><span style="width:68px;font-size:13px">${c&&c.mood?ML[c.mood]:''}</span></div>`}
-  $('#moodBars').innerHTML=mb;
-  const notes=Object.entries(S.checkins).filter(([k,v])=>v.note).sort((a,b)=>a[0]<b[0]?1:-1).slice(0,8);
-  $('#journal').innerHTML=notes.map(([k,v])=>`<div style="display:block"><span class="mut">${new Date(k+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}${v.mood?' · '+ML[v.mood]:''}</span><p style="margin:4px 0 0">${esc(v.note)}</p></div>`).join('')||'<div class="mut">Akşam değerlendirmesine yazdığın notlar burada birikir.</div>';
-  $('#badges').innerHTML=BADGES.map(([n,d,f])=>`<div class="badge ${f(S)?'on':''}"><b>${n}</b><span>${d}</span></div>`).join('');
-  $('#goalCh').innerHTML=[1,2,3,4,5,6,7].map(n=>`<button class="${S.goal===n?'on':''}" data-a="goal" data-x="${n}">${n}</button>`).join('');
-  if(document.activeElement!==$('#rwName')&&document.activeElement!==$('#rwCost')){$('#rwName').value=S.reward?S.reward.name:'';$('#rwCost').value=S.reward?S.reward.cost:''}
-  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  $('#installTxt').textContent=standalone?'Uygulama olarak çalışıyor.':'Telefona kurmak için: iPhone\'da Safari\'de Paylaş › Ana Ekrana Ekle; Android\'de Chrome menüsü › Uygulamayı yükle.';
-}
-
-/* ================= ALIŞKANLIK DİYALOĞU ================= */
-let editId=null,fType='sigara';
-const localDT=t=>{const d=new Date(t);return dkey(t)+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-function fillType(){const T=TYPES[fType];$('#fUnitsL').textContent=(T.un?T.un[0].toUpperCase()+T.un.slice(1):'Adet')+' / gün';}
-function openHabit(id){
-  editId=id||null;const h=S.habits.find(x=>x.id===id);fType=h?h.type:'sigara';
-  $('#dlgT').textContent=h?'Düzenle':'Alışkanlık ekle';$('#fDel').style.visibility=h?'visible':'hidden';$('#fDel').textContent='Sil';delete $('#fDel').dataset.c;
-  $('#typeChips').innerHTML=Object.keys(TYPES).map(k=>`<button type="button" class="${k===fType?'on':''}" data-a="ftype" data-x="${k}">${TYPES[k].n}</button>`).join('');
-  const T=TYPES[fType];$('#fName').value=h?h.name:T.n;$('#fCost').value=h?h.cost:T.cost;$('#fMin').value=h?h.min:T.min;$('#fUnits').value=h?h.units:T.u;
-  $('#fStart').value=localDT(h?h.start:Date.now());fillType();$('#dlg').showModal();
-}
-$('#hForm').addEventListener('submit',e=>{
-  e.preventDefault();const st=new Date($('#fStart').value).getTime();if(!st)return;
-  const v={type:fType,name:$('#fName').value.trim()||TYPES[fType].n,start:Math.min(st,Date.now()),cost:+$('#fCost').value||0,min:+$('#fMin').value||0,units:+$('#fUnits').value||0};
-  if(editId)Object.assign(S.habits.find(h=>h.id===editId),v);else{const id='h'+Date.now().toString(36);S.habits.push(Object.assign({id,best:0,bank:0,slips:[]},v));S.main=id}
-  save();$('#dlg').close();render();toast(editId?'Güncellendi':'Eklendi. Sayacın çalışıyor');
-});
-$('#fDel').addEventListener('click',()=>{const b=$('#fDel');if(b.dataset.c){S.habits=S.habits.filter(h=>h.id!==editId);if(S.main===editId)S.main=null;save();$('#dlg').close();render();toast('Silindi')}else{b.dataset.c=1;b.textContent='Emin misin? Tekrar bas'}});
-
-/* ================= EYLEMLER ================= */
-let slipId=null,slipTr=null,logKind='Yürüyüş';
-function addWorkout(n,p,min){S.workouts.push({t:Date.now(),p,n,min});if(S.workouts.length>800)S.workouts.shift();save()}
-const A={
- go:x=>{location.hash=x},
- addHabit:()=>openHabit(),editHabit:x=>openHabit(x),closeDlg:()=>$('#dlg').close(),
- ftype:x=>{fType=x;$$('#typeChips button').forEach(b=>b.classList.toggle('on',b.dataset.x===x));if(!editId){const T=TYPES[x];$('#fName').value=x==='diger'?'':T.n;$('#fCost').value=T.cost;$('#fMin').value=T.min;$('#fUnits').value=T.u}fillType()},
- setMain:x=>{S.main=x;save();renderHome()},
- slip:x=>{slipId=x;slipTr=null;$('#slipNote').value='';$('#slipTrig').innerHTML=TRIG.map(t=>`<button data-a="slipTr" data-x="${t}">${t}</button>`).join('');$('#slip').showModal()},
- slipTr:(x,b)=>{slipTr=x;$$('#slipTrig button').forEach(y=>y.classList.toggle('on',y===b))},
- closeSlip:()=>$('#slip').close(),
- confirmSlip:()=>{const h=S.habits.find(x=>x.id===slipId);if(h){const c=clean(h);h.best=Math.max(h.best,c);h.bank+=c;h.slips.push({t:Date.now(),tr:slipTr});h.start=Date.now();const n=$('#slipNote').value.trim();if(n&&slipTr)S.plans.push({i:slipTr.toLowerCase()+' olursa',t:n});save();render();toast('Yeni başlangıç. Şimdi küçük, sağlıklı bir adım at')}$('#slip').close()},
- pledge:()=>{S.pledges[dkey(Date.now())]=Date.now();save();renderHome();buzz(80);toast('Söz verildi · +5 puan. Sadece bugün.')},
- mission:()=>{S.missions[dkey(Date.now())]=Date.now();save();renderHome();toast('Görev tamam · +15 puan')},
- addReason:()=>{const v=$('#reasonIn').value.trim();if(!v)return;S.reasons.push(v);save();renderHome()},
- delReason:x=>{S.reasons.splice(+x,1);save();renderHome()},
- dd:(x,b)=>{const f=b.dataset.f;dayDraft[f]=f==='kept'?x==='1':+x;b.parentNode.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===b))},
- saveDay:()=>{S.checkins[dkey(Date.now())]={mood:dayDraft.mood||0,crave:dayDraft.crave||0,kept:dayDraft.kept,note:$('#ciNote').value.trim(),t:Date.now()};save();renderHome();toast('Gün kaydedildi · +5 puan')},
- nextLesson:()=>{const l=LESSONS.find(x=>!S.lessons[x.id])||LESSONS[0];location.hash='akademi';openLesson(l.id)},
- sos:x=>{sosTab=x;if(breath.t)stopBreath();if(game){clearTimeout(game.t);game=null}renderSOS()},
- bmode:x=>{breath.mode=x;if(breath.t)stopBreath();renderSOS()},
- breath:()=>{if(breath.t)stopBreath();else breathRun()},
- ground:()=>{cr.g=(cr.g||0)+1;buzz(40);renderSOS()},groundReset:()=>{cr.g=0;renderSOS()},
- surfStart:()=>{surf={t0:Date.now(),r:[],next:0};clearInterval(surf.iv);surf.iv=setInterval(()=>{if(!surf)return;if(Date.now()-surf.t0>=600000){A.surfEnd();return}if(sosTab==='sorf'&&location.hash.slice(1)==='kriz')renderSOS()},1000);renderSOS()},
- surfRate:x=>{surf.r.push(+x);surf.next=Date.now()+60000;renderSOS()},
- surfEnd:()=>{if(!surf)return;clearInterval(surf.iv);const r=surf.r;surf=null;if(r.length){S.cravings.push({t:Date.now(),l:Math.ceil(Math.max(...r)/2),tr:cr.tr||'',he:'Dürtü sörfü',res:true,wave:r});save();toast('Dalga geçti: '+r[0]+' → '+r[r.length-1]+' · +10 puan')}renderSOS()},
- gameStart:()=>{clearTimeout(game&&game.t);game={t0:Date.now(),sc:0,hot:-1};gameTick()},
- hit:x=>{if(!game)return;if(+x===game.hot){game.sc++;game.hot=-1;buzz(20);$$('#gBoard button').forEach(b=>b.classList.remove('hot'));clearTimeout(game.t);game.t=setTimeout(gameTick,150)}},
- addPlan:()=>{const i=$('#pIf').value.trim(),t=$('#pThen').value.trim();if(!i||!t)return toast('İki alanı da doldur');S.plans.push({i,t});save();renderSOS();toast('Plan eklendi')},
- tplPlan:(x,b)=>{$('#pIf').value=b.dataset.i;$('#pThen').value=b.dataset.t;$('#pThen').focus()},
- delPlan:x=>{S.plans.splice(+x,1);save();renderSOS()},
- cr:(x,b)=>{const f=b.dataset.f;cr[f]=f==='l'?+x:x;b.parentNode.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===b))},
- crSave:x=>{S.cravings.push({t:Date.now(),l:cr.l||0,tr:cr.tr||'',p:cr.p||'',he:cr.he||'',res:x==='1'});if(S.cravings.length>500)S.cravings.shift();cr={};save();renderSOS();toast(x==='1'?'Direndin · +10 puan':'Kaydettin; bu da bir adım. Kaymaysa Bugün sekmesinden işaretle.')},
- stab:x=>{sportTab=x;renderSport()},
- startProg:x=>{const p=PROGS.find(y=>y.id===x);openPlayer(p.n,p.steps,m=>{addWorkout(p.n,p.id,m);render()})},
- startRun:x=>{const [w,r]=x.split('-').map(Number);openPlayer('Hafta '+w+' · koşu '+r,c25Run(w,r),m=>{S.c25[x]=Date.now();addWorkout('0→5K · H'+w+' K'+r,'c25',m);render()})},
- pick:(x,b)=>{logKind=x;$$('#logKind button').forEach(y=>y.classList.toggle('on',y===b))},
- logManual:()=>{const m=+$('#logMin').value;if(!m)return;addWorkout(logKind,'manual',m);render();toast('Kaydedildi · +25 puan')},
- plPlay:()=>{if(!PL)return;PL.run=!PL.run;if(PL.run){PL.end=Date.now()+PL.left*1000;clearInterval(PL.t);PL.t=setInterval(plTick,250);lockWake(true);beep(880)}else{clearInterval(PL.t);lockWake(false)}renderPlayer()},
- plNext:()=>{if(!PL)return;if(PL.i>=PL.steps.length-1){finishPlayer(true);return}PL.i++;PL.left=PL.steps[PL.i].s;PL.end=Date.now()+PL.left*1000;renderPlayer()},
- plPrev:()=>{if(!PL)return;PL.i=Math.max(0,PL.i-1);PL.left=PL.steps[PL.i].s;PL.end=Date.now()+PL.left*1000;renderPlayer()},
- stopPlayer:()=>{if(!PL)return;const half=PL.steps.slice(0,PL.i).reduce((a,s)=>a+s.s,0)>=PL.steps.reduce((a,s)=>a+s.s,0)/2;if(half)finishPlayer(true);else{finishPlayer(false);toast('Yarıdan önce bitirildi, kaydedilmedi')}},
- closePlayer:()=>$('#player').classList.remove('on'),
- openLesson:x=>openLesson(x),closeReader:()=>{$('#reader').classList.remove('on');renderAcad()},
- qStart:()=>{Q.i=0;Q.ans=null;renderReader();$('#reader').scrollTop=0},
- ans:x=>{Q.ans=+x;if(Q.ans===Q.l.q[Q.i][2]){Q.sc++;buzz(30)}else buzz([40,40,40]);renderReader()},
- qNext:()=>{Q.i++;Q.ans=null;if(Q.i>=Q.l.q.length){const prev=S.lessons[Q.l.id];S.lessons[Q.l.id]={t:Date.now(),sc:Math.max(Q.sc,prev&&typeof prev==='object'?prev.sc:0)};save()}renderReader()},
- goal:x=>{S.goal=+x;save();render()},
- saveReward:()=>{const n=$('#rwName').value.trim(),c=+$('#rwCost').value;S.reward=n&&c?{name:n,cost:c}:null;save();render();toast(S.reward?'Ödül hedefi kaydedildi':'Ödül hedefi kaldırıldı')},
- copyBackup:async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Yedek kopyalandı. Bir notta sakla.')}catch(e){$('#restoreBox').style.display='block';$('#restoreIn').value=JSON.stringify(S);$('#restoreIn').select();toast('Kopyalanamadı; metni elle kopyala')}},
- showRestore:()=>{const b=$('#restoreBox');b.style.display=b.style.display==='none'?'block':'none'},
- restore:()=>{try{const o=JSON.parse($('#restoreIn').value);if(!o||!o.v||!Array.isArray(o.habits))throw 0;S=norm(o);save();render();toast('Yedek geri yüklendi')}catch(e){toast('Bu metin geçerli bir yedek değil')}}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=A[b.dataset.a];if(f){e.preventDefault();f(b.dataset.x,b)}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='reasonIn')A.addReason()});
-
-/* ================= YÖNLENDİRME ================= */
-const VIEWS=['ana','kriz','spor','akademi','ben'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'ana';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('nav.tab a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='kriz')renderSOS();if(v==='ben')renderMe();if(v==='ana')renderHome()}
-addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
-function render(){renderHome();renderSOS();renderSport();renderAcad();renderMe()}
-render();route();
-setInterval(()=>{if(document.hidden)return;const v=location.hash.slice(1)||'ana';if(v==='ana'||v==='')renderRing()},1000);
-setInterval(()=>{if(document.hidden)return;const a=document.activeElement;if((location.hash.slice(1)||'ana')==='ana'&&!$('#dlg').open&&!$('#slip').open&&!(a&&/INPUT|TEXTAREA/.test(a.tagName)))renderHome()},60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(PL&&PL.run)plTick();renderHome()}});
-if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-}
-</script>
+<script src="content.js"></script>
+<script src="figures.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
